@@ -1,6 +1,6 @@
 /* =====================================================
    TecnoPC · estilo moderno y minimalista
-   Tipografía: Roboto
+   Tipografía: Google Sans
    Tema oscuro por defecto; el claro se activa con el botón.
    ===================================================== */
 
@@ -99,7 +99,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 110px; }
 
 body {
   margin: 0;
-  font-family: "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: "Google Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   color: var(--text);
   background: var(--bg);
   line-height: 1.6;
