@@ -190,25 +190,6 @@ if (form) form.addEventListener('submit', evento => {
   }
 });
 
-// ===== Modo oscuro =====
-const botonTema = document.getElementById('theme-toggle');
-const raiz = document.documentElement;
-
-function pintarBotonTema() {
-  const oscuro = raiz.dataset.theme === 'dark';
-  botonTema.textContent = oscuro ? '☀️' : '🌙';
-  botonTema.setAttribute('aria-label', oscuro ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
-}
-
-botonTema.addEventListener('click', () => {
-  const nuevo = raiz.dataset.theme === 'dark' ? 'light' : 'dark';
-  raiz.dataset.theme = nuevo;
-  try { localStorage.setItem('tema', nuevo); } catch (e) { /* sin almacenamiento */ }
-  pintarBotonTema();
-});
-
-pintarBotonTema();
-
 // ===== Botón volver arriba =====
 const botonArriba = document.getElementById('to-top');
 

@@ -1,14 +1,9 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Producto | TecnoPC</title>
-  <script>
-    var tema = 'dark';
-    try { tema = localStorage.getItem('tema') || 'dark'; } catch (e) {}
-    document.documentElement.setAttribute('data-theme', tema);
-  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;0,900;1,400&display=swap" rel="stylesheet">
@@ -29,7 +24,6 @@
         <a href="index.html#contacto" class="btn btn--small">Contacto</a>
       </nav>
       <div class="header__actions">
-        <button class="theme-btn" id="theme-toggle" aria-label="Cambiar a modo claro">☀️</button>
         <button class="cart-btn" id="cart-open" aria-label="Abrir carrito">
           🛒 <span class="cart-btn__count" id="cart-count">0</span>
         </button>
