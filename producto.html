@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Producto | TecnoPC</title>
+  <script>
+    var tema = 'dark';
+    try { tema = localStorage.getItem('tema') || 'dark'; } catch (e) {}
+    document.documentElement.setAttribute('data-theme', tema);
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;0,900;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="promo"><strong>Envío gratis</strong> en compras mayores a $100 · Garantía de 2 años</div>
+    <div class="container header__inner">
+      <a href="index.html" class="logo">Tecno<span>PC</span></a>
+      <nav class="nav" id="menu">
+        <a href="index.html#categorias">Categorías</a>
+        <a href="index.html#oferta">Ofertas</a>
+        <a href="index.html#productos">Productos</a>
+        <a href="index.html#beneficios">Por qué elegirnos</a>
+        <a href="index.html#testimonios">Opiniones</a>
+        <a href="index.html#contacto" class="btn btn--small">Contacto</a>
+      </nav>
+      <div class="header__actions">
+        <button class="theme-btn" id="theme-toggle" aria-label="Cambiar a modo claro">☀️</button>
+        <button class="cart-btn" id="cart-open" aria-label="Abrir carrito">
+          🛒 <span class="cart-btn__count" id="cart-count">0</span>
+        </button>
+        <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Aquí js/producto.js dibuja el producto elegido -->
+  <main id="detalle"></main>
+
+  <footer class="footer on-dark">
+    <div class="container">
+      <div class="footer__bottom">
+        <span>© <span id="year"></span> TecnoPC. Todos los derechos reservados.</span>
+        <a href="index.html">Volver al inicio</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart" id="cart" aria-label="Carrito de compras">
+    <div class="cart__header">
+      <h2>Tu carrito</h2>
+      <button class="cart__close" id="cart-close" aria-label="Cerrar carrito">✕</button>
+    </div>
+    <ul class="cart__items" id="cart-items"></ul>
+    <p class="cart__empty" id="cart-empty">Tu carrito está vacío.</p>
+    <div class="cart__footer">
+      <div class="cart__total"><span>Total</span><strong id="cart-total">$0</strong></div>
+      <button class="btn" id="checkout">Finalizar compra</button>
+      <p class="cart__note" id="cart-note" role="status"></p>
+    </div>
+  </aside>
+
+  <button class="to-top" id="to-top" aria-label="Volver arriba">↑</button>
+
+  <script src="js/productos.js"></script>
+  <script src="js/producto.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

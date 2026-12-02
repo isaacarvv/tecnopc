@@ -1,0 +1,102 @@
+// Página de detalle: lee ?id=... de la URL y dibuja el producto.
+// Debe cargarse ANTES de main.js para que el botón "Añadir" ya exista.
+const contenedor = document.getElementById('detalle');
+const idProducto = new URLSearchParams(window.location.search).get('id');
+const producto = PRODUCTOS.find(p => p.id === idProducto);
+
+const usd = n => '$' + n.toLocaleString('en-US');
+
+function el(etiqueta, clase, texto) {
+  const e = document.createElement(etiqueta);
+  if (clase) e.className = clase;
+  if (texto !== undefined) e.textContent = texto;
+  return e;
+}
+
+function tarjetaRelacionada(p) {
+  const a = el('a', 'card product related');
+  a.href = 'producto.html?id=' + encodeURIComponent(p.id);
+  a.append(
+    el('div', 'product__img', p.emoji),
+    el('h3', '', p.nombre),
+    el('span', 'price', usd(p.precio))
+  );
+  return a;
+}
+
+if (!producto) {
+  document.title = 'Producto no encontrado | TecnoPC';
+  const vacio = el('div', 'container not-found');
+  const volver = el('a', 'btn', 'Volver a la tienda');
+  volver.href = 'index.html#productos';
+  vacio.append(el('h1', '', 'Producto no encontrado'), el('p', '', 'Es posible que el enlace sea incorrecto o que el producto ya no esté disponible.'), volver);
+  contenedor.append(vacio);
+} else {
+  document.title = producto.nombre + ' | TecnoPC';
+
+  // Contenedor con los data-* que main.js lee al pulsar "Añadir"
+  const info = el('div', 'detail__info');
+  info.dataset.id = producto.id;
+  info.dataset.name = producto.nombre;
+  info.dataset.price = producto.precio;
+  info.dataset.emoji = producto.emoji;
+
+  const fila = el('div', 'product__top');
+  fila.append(el('span', 'eyebrow', NOMBRE_CATEGORIA[producto.categoria]));
+  if (producto.etiqueta) {
+    fila.append(el('span', producto.etiqueta.startsWith('-') ? 'chip chip--sale' : 'chip chip--violet', producto.etiqueta));
+  }
+  fila.append(el('span', 'chip chip--stock', 'En stock'));
+
+  const precio = el('div', 'detail__price');
+  if (producto.anterior) precio.append(el('s', 'price-was', usd(producto.anterior)));
+  precio.append(el('span', 'price', usd(producto.precio)));
+
+  const specs = el('ul', 'specs');
+  producto.specs.forEach(([clave, valor]) => {
+    const li = el('li');
+    li.append(el('span', '', clave), el('strong', '', valor));
+    specs.append(li);
+  });
+
+  const boton = el('button', 'btn add-to-cart', 'Añadir al carrito');
+  const volver = el('a', 'btn btn--ghost', '← Seguir comprando');
+  volver.href = 'index.html#productos';
+  const acciones = el('div', 'detail__actions');
+  acciones.append(boton, volver);
+
+  const garantia = el('ul', 'detail__perks');
+  ['Garantía de 2 años', 'Envío en 24–48 h', 'Asesoría personalizada'].forEach(t => garantia.append(el('li', '', '✓ ' + t)));
+
+  info.append(fila, el('h1', '', producto.nombre), precio, el('p', 'detail__desc', producto.descripcion), specs, acciones, garantia);
+
+  const imagen = el('div', 'detail__img card', producto.emoji);
+
+  const migas = el('nav', 'breadcrumb');
+  migas.setAttribute('aria-label', 'Ruta de navegación');
+  const inicio = el('a', '', 'Inicio'); inicio.href = 'index.html';
+  const cat = el('a', '', NOMBRE_CATEGORIA[producto.categoria]); cat.href = 'index.html#productos';
+  migas.append(inicio, ' / ', cat, ' / ', el('span', '', producto.nombre));
+
+  const principal = el('section', 'section');
+  const cont = el('div', 'container');
+  const rejilla = el('div', 'detail');
+  rejilla.append(imagen, info);
+  cont.append(migas, rejilla);
+  principal.append(cont);
+
+  // Productos relacionados: misma categoría, sin contar el actual
+  const relacionados = PRODUCTOS.filter(p => p.categoria === producto.categoria && p.id !== producto.id).slice(0, 4);
+  contenedor.append(principal);
+  if (relacionados.length) {
+    const sec = el('section', 'section section--alt');
+    const c = el('div', 'container');
+    const cabecera = el('div', 'section__head');
+    cabecera.append(el('span', 'eyebrow', 'Te puede interesar'), el('h2', '', 'Productos relacionados'));
+    const grid = el('div', 'grid grid--4');
+    relacionados.forEach(p => grid.append(tarjetaRelacionada(p)));
+    c.append(cabecera, grid);
+    sec.append(c);
+    contenedor.append(sec);
+  }
+}
