@@ -4,15 +4,25 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Producto | TecnoPC</title>
+  <meta name="description" content="Detalle de producto en TecnoPC: especificaciones, precio y garantía de 2 años.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0b0f19">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TecnoPC">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:image" content="https://tecnopc.vercel.app/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- La tipografía se carga sin bloquear el primer pintado -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap"></noscript>
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 
   <header class="header">
-    <div class="promo"><strong>Envío gratis</strong> en compras mayores a $100 · Garantía de 2 años</div>
+    <div class="promo"><strong>Envío gratis</strong> en compras mayores a $100<span class="promo__extra"> · Garantía de 2 años</span></div>
     <div class="container header__inner">
       <a href="index.html" class="logo">Tecno<span>PC</span></a>
       <nav class="nav" id="menu">
@@ -24,8 +34,9 @@
         <a href="index.html#contacto" class="btn btn--small">Contacto</a>
       </nav>
       <div class="header__actions">
-        <button class="cart-btn" id="cart-open" aria-label="Abrir carrito">
-          🛒 <span class="cart-btn__count" id="cart-count">0</span>
+        <button class="cart-btn" id="cart-open">
+          <span aria-hidden="true">🛒</span><span class="sr-only">Carrito:</span>
+          <span class="cart-btn__count" id="cart-count">0</span>
         </button>
         <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
       </div>
@@ -33,7 +44,9 @@
   </header>
 
   <!-- Aquí js/producto.js dibuja el producto elegido -->
-  <main id="detalle"></main>
+  <main id="detalle">
+    <noscript><p class="container not-found">Para ver este producto necesitas activar JavaScript. <a href="index.html#productos">Volver a la tienda</a></p></noscript>
+  </main>
 
   <footer class="footer on-dark">
     <div class="container">
@@ -61,8 +74,8 @@
 
   <button class="to-top" id="to-top" aria-label="Volver arriba">↑</button>
 
-  <script src="js/productos.js"></script>
-  <script src="js/producto.js"></script>
-  <script src="js/main.js"></script>
+  <script src="js/productos.js" defer></script>
+  <script src="js/producto.js" defer></script>
+  <script src="js/main.js" defer></script>
 </body>
 </html>

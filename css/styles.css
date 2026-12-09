@@ -153,6 +153,7 @@ a { color: inherit; text-decoration: none; }
 
 /* Etiquetas de estado */
 .chip {
+  white-space: nowrap;
   display: inline-flex; align-items: center; gap: .4rem;
   padding: .25em .65em;
   border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
@@ -208,10 +209,12 @@ a { color: inherit; text-decoration: none; }
 .header__inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
 .header__actions { display: flex; align-items: center; gap: .5rem; }
 
-.logo { font-size: 1.35rem; font-weight: 900; letter-spacing: -.03em; color: var(--header-text); transition: color .3s; }
+.logo { flex-shrink: 0; white-space: nowrap; font-size: 1.35rem; font-weight: 900; letter-spacing: -.03em; color: var(--header-text); transition: color .3s; }
 .logo span { color: var(--header-accent); }
 
 .nav { display: flex; align-items: center; gap: 1.6rem; margin-left: auto; margin-right: 1.2rem; font-size: .9rem; font-weight: 500; }
+.nav a { white-space: nowrap; }
+.nav a:not(.btn) { padding: .6rem 0; }
 .nav a:not(.btn):hover { color: var(--header-accent); }
 
 .cart-btn, .theme-btn {
@@ -322,7 +325,7 @@ a { color: inherit; text-decoration: none; }
 }
 .product:hover::after { transform: scaleX(1); }
 
-.product__top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+.product__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem .6rem; margin-bottom: 1rem; }
 .product__top .eyebrow { margin: 0; color: var(--muted); }
 
 .product__img {
@@ -338,7 +341,7 @@ a { color: inherit; text-decoration: none; }
 }
 .product:hover .product__img { transform: scale(1.08); }
 
-.product h3 { font-size: 1.1rem; margin-bottom: .8rem; }
+.product h3, .product__title { font-size: 1.1rem; margin-bottom: .8rem; }
 
 .specs { list-style: none; margin: 0 0 1.2rem; padding: 0; display: grid; gap: .45rem; font-size: .85rem; }
 .specs li { display: flex; justify-content: space-between; gap: 1rem; padding-bottom: .45rem; border-bottom: 1px dashed var(--border); }
@@ -348,8 +351,12 @@ a { color: inherit; text-decoration: none; }
 .product__footer {
   display: flex; align-items: center; justify-content: space-between;
   margin-top: auto; padding-top: 1rem;
+  min-height: 3.7rem; /* misma altura con o sin precio tachado: los botones quedan alineados */
 }
-.price { font-size: 1.45rem; font-weight: 700; letter-spacing: -.02em; color: var(--heading); font-variant-numeric: tabular-nums; }
+
+/* Cuadrícula de productos: tantas columnas como quepan (mín. 240 px por tarjeta) */
+#productos .grid--4, .related-grid { grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); }
+.price { line-height: 1.1; font-size: 1.45rem; font-weight: 700; letter-spacing: -.02em; color: var(--heading); font-variant-numeric: tabular-nums; }
 
 /* Tarjeta destacada del hero (efecto cristal) */
 .product--featured {
@@ -383,6 +390,7 @@ a { color: inherit; text-decoration: none; }
 .detail { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
 .detail__img { display: grid; place-items: center; font-size: 9rem; min-height: 380px; }
 .detail__info h1 { font-size: clamp(1.8rem, 3vw, 2.6rem); margin: .8rem 0 1rem; color: var(--heading); }
+.detail__info .product__top { justify-content: flex-start; gap: .6rem; }
 .detail__price { display: flex; align-items: baseline; gap: .8rem; margin-bottom: 1.2rem; }
 .detail__price .price { font-size: 2.2rem; }
 .detail__price .price-was { font-size: 1.05rem; text-decoration: line-through; }
@@ -498,7 +506,7 @@ a { color: inherit; text-decoration: none; }
 .footer { background: #070a12; border-top: 1px solid var(--border); padding: 3.5rem 0 1.5rem; font-size: .9rem; }
 .footer__grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 2.5rem; }
 .footer__about { max-width: 32ch; margin: .8rem 0 0; }
-.footer h4 { margin: 0 0 1rem; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--heading); }
+.footer h3 { margin: 0 0 1rem; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--heading); }
 .footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
 .footer a:hover { color: var(--accent); }
 .footer .logo { color: var(--heading); }
@@ -609,6 +617,11 @@ body.no-scroll { overflow: hidden; }
 }
 
 @media (max-width: 700px) {
+  .promo { font-size: .65rem; }
+}
+
+/* Menú tipo hamburguesa hasta 1000 px: con 7 elementos el menú de escritorio no cabe antes */
+@media (max-width: 1000px) {
   .nav-toggle { display: block; }
   .header__actions { margin-left: auto; }
   .nav {
@@ -620,14 +633,28 @@ body.no-scroll { overflow: hidden; }
     border-bottom: 1px solid var(--header-border);
   }
   .nav.open { display: flex; }
-  .promo { font-size: .65rem; }
+  .nav a:not(.btn) { padding: .7rem 0; }
+}
+
+/* En 701-1000 px los beneficios caben en 3 columnas */
+@media (min-width: 701px) and (max-width: 1000px) {
+  #beneficios .grid--3 { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+}
+
+/* Pantallas táctiles: objetivos de toque de ~44 px */
+@media (pointer: coarse), (max-width: 700px) {
+  .btn--small { min-height: 44px; padding: .5em 1.2em; }
+  .filter { min-height: 40px; }
+  .cart-item__controls button { min-width: 36px; min-height: 36px; }
 }
 
 @media (max-width: 560px) {
-  .grid--4 { grid-template-columns: 1fr; }
+  .promo__extra { display: none; }
+  .grid--4 { grid-template-columns: 1fr; } /* categorías; los productos usan su propia regla */
   .section { padding: 3.5rem 0; }
   .hero { padding: 3.5rem 0; }
-  .stats { gap: 1.4rem; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .detail__actions .btn { flex: 1 1 100%; }
   .cta-band, .deal { padding: 1.6rem; }
   .deal__visual { height: 180px; }
   .countdown div { min-width: 0; flex: 1; }
@@ -637,3 +664,9 @@ body.no-scroll { overflow: hidden; }
 
 /* Botón "Contacto" del header redondeado (estilo Framo) */
 .nav .btn { border-radius: 999px; padding: .55em 1.3em; }
+
+/* Texto solo para lectores de pantalla */
+.sr-only {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}

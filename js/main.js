@@ -5,8 +5,25 @@ function actualizarHeader() {
   header.classList.toggle('scrolled', window.scrollY > 10);
 }
 
-window.addEventListener('scroll', actualizarHeader);
-actualizarHeader(); // por si la página se recarga ya con scroll
+// Un solo manejador de scroll, limitado a un cálculo por fotograma y marcado como "pasivo"
+// (así el navegador no espera a JavaScript para desplazar la página)
+let esperandoFotograma = false;
+let ultimoScroll = window.scrollY;
+const botonArriba = document.getElementById('to-top');
+
+function alHacerScroll() {
+  esperandoFotograma = false;
+  const y = window.scrollY;
+  actualizarHeader();
+  // El botón "volver arriba" solo aparece al subir (así no tapa el contenido mientras lees)
+  botonArriba.classList.toggle('show', y > 400 && y < ultimoScroll);
+  ultimoScroll = y;
+}
+
+window.addEventListener('scroll', () => {
+  if (!esperandoFotograma) { esperandoFotograma = true; requestAnimationFrame(alHacerScroll); }
+}, { passive: true });
+requestAnimationFrame(alHacerScroll); // por si la página se recarga ya con scroll
 
 // ===== Menú móvil =====
 const toggle = document.querySelector('.nav-toggle');
@@ -191,19 +208,13 @@ if (form) form.addEventListener('submit', evento => {
 });
 
 // ===== Botón volver arriba =====
-const botonArriba = document.getElementById('to-top');
-
-window.addEventListener('scroll', () => {
-  botonArriba.classList.toggle('show', window.scrollY > 400);
-});
-
 botonArriba.addEventListener('click', () => {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 });
 
 // ===== Aparición suave al hacer scroll =====
 const elementos = document.querySelectorAll(
-  '.hero__text, .hero__visual, .section__head, .filters, .grid > *, .contact > *, .cta-band, .deal'
+  '.section__head, .filters, .grid > *, .contact > *, .cta-band, .deal'
 );
 
 if ('IntersectionObserver' in window) {

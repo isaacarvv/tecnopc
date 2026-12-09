@@ -13,11 +13,29 @@ function el(etiqueta, clase, texto) {
   return e;
 }
 
+const SITIO = 'https://tecnopc.vercel.app/';
+
+// Crea o actualiza una etiqueta <meta> / <link> del <head> (para SEO y para compartir el enlace)
+function ponerMeta(selector, crear, atributo, valor) {
+  let nodo = document.head.querySelector(selector);
+  if (!nodo) { nodo = document.createElement(crear.tag); Object.entries(crear.attrs).forEach(([k, v]) => nodo.setAttribute(k, v)); document.head.append(nodo); }
+  nodo.setAttribute(atributo, valor);
+}
+const meta = (nombre, valor) => ponerMeta(`meta[name="${nombre}"]`, { tag: 'meta', attrs: { name: nombre } }, 'content', valor);
+const og = (propiedad, valor) => ponerMeta(`meta[property="${propiedad}"]`, { tag: 'meta', attrs: { property: propiedad } }, 'content', valor);
+
+// Los emojis son decorativos: los lectores de pantalla los ignoran
+function imagenEmoji(emoji, clase = 'product__img') {
+  const d = el('div', clase, emoji);
+  d.setAttribute('aria-hidden', 'true');
+  return d;
+}
+
 function tarjetaRelacionada(p) {
   const a = el('a', 'card product related');
   a.href = 'producto.html?id=' + encodeURIComponent(p.id);
   a.append(
-    el('div', 'product__img', p.emoji),
+    imagenEmoji(p.emoji),
     el('h3', '', p.nombre),
     el('span', 'price', usd(p.precio))
   );
@@ -26,13 +44,32 @@ function tarjetaRelacionada(p) {
 
 if (!producto) {
   document.title = 'Producto no encontrado | TecnoPC';
+  meta('robots', 'noindex'); // que Google no indexe páginas de error
   const vacio = el('div', 'container not-found');
   const volver = el('a', 'btn', 'Volver a la tienda');
   volver.href = 'index.html#productos';
   vacio.append(el('h1', '', 'Producto no encontrado'), el('p', '', 'Es posible que el enlace sea incorrecto o que el producto ya no esté disponible.'), volver);
   contenedor.append(vacio);
 } else {
-  document.title = producto.nombre + ' | TecnoPC';
+  const titulo = producto.nombre + ' | TecnoPC';
+  const url = SITIO + 'producto.html?id=' + encodeURIComponent(producto.id);
+  const descripcion = producto.descripcion + ' Garantía de 2 años y envío en 24–48 h.';
+  document.title = titulo;
+  meta('description', descripcion);
+  ponerMeta('link[rel="canonical"]', { tag: 'link', attrs: { rel: 'canonical' } }, 'href', url);
+  og('og:title', titulo); og('og:description', descripcion); og('og:url', url);
+
+  // Datos estructurados: permiten a Google mostrar precio y disponibilidad
+  const datos = document.createElement('script');
+  datos.type = 'application/ld+json';
+  datos.textContent = JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'Product',
+    name: producto.nombre, description: producto.descripcion,
+    category: NOMBRE_CATEGORIA[producto.categoria], image: SITIO + 'img/og.jpg',
+    brand: { '@type': 'Brand', name: 'TecnoPC' },
+    offers: { '@type': 'Offer', url, priceCurrency: 'USD', price: String(producto.precio), availability: 'https://schema.org/InStock' }
+  });
+  document.head.append(datos);
 
   // Contenedor con los data-* que main.js lee al pulsar "Añadir"
   const info = el('div', 'detail__info');
@@ -70,7 +107,7 @@ if (!producto) {
 
   info.append(fila, el('h1', '', producto.nombre), precio, el('p', 'detail__desc', producto.descripcion), specs, acciones, garantia);
 
-  const imagen = el('div', 'detail__img card', producto.emoji);
+  const imagen = imagenEmoji(producto.emoji, 'detail__img card');
 
   const migas = el('nav', 'breadcrumb');
   migas.setAttribute('aria-label', 'Ruta de navegación');
@@ -93,7 +130,7 @@ if (!producto) {
     const c = el('div', 'container');
     const cabecera = el('div', 'section__head');
     cabecera.append(el('span', 'eyebrow', 'Te puede interesar'), el('h2', '', 'Productos relacionados'));
-    const grid = el('div', 'grid grid--4');
+    const grid = el('div', 'grid related-grid');
     relacionados.forEach(p => grid.append(tarjetaRelacionada(p)));
     c.append(cabecera, grid);
     sec.append(c);
