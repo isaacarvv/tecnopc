@@ -24,10 +24,15 @@ function ponerMeta(selector, crear, atributo, valor) {
 const meta = (nombre, valor) => ponerMeta(`meta[name="${nombre}"]`, { tag: 'meta', attrs: { name: nombre } }, 'content', valor);
 const og = (propiedad, valor) => ponerMeta(`meta[property="${propiedad}"]`, { tag: 'meta', attrs: { property: propiedad } }, 'content', valor);
 
-// Los emojis son decorativos: los lectores de pantalla los ignoran
-function imagenEmoji(emoji, clase = 'product__img') {
-  const d = el('div', clase, emoji);
-  d.setAttribute('aria-hidden', 'true');
+// Imagen del producto (ilustración SVG en img/products/<id>.svg)
+function imagenProducto(p, clase = 'product__img', cargaPerezosa = true) {
+  const d = el('div', clase);
+  const img = document.createElement('img');
+  img.src = 'img/products/' + p.id + '.svg';
+  img.alt = p.nombre;
+  img.width = 240; img.height = 180;
+  if (cargaPerezosa) img.loading = 'lazy';
+  d.append(img);
   return d;
 }
 
@@ -35,7 +40,7 @@ function tarjetaRelacionada(p) {
   const a = el('a', 'card product related');
   a.href = 'producto.html?id=' + encodeURIComponent(p.id);
   a.append(
-    imagenEmoji(p.emoji),
+    imagenProducto(p),
     el('h3', '', p.nombre),
     el('span', 'price', usd(p.precio))
   );
@@ -107,7 +112,7 @@ if (!producto) {
 
   info.append(fila, el('h1', '', producto.nombre), precio, el('p', 'detail__desc', producto.descripcion), specs, acciones, garantia);
 
-  const imagen = imagenEmoji(producto.emoji, 'detail__img card');
+  const imagen = imagenProducto(producto, 'detail__img card', false);
 
   const migas = el('nav', 'breadcrumb');
   migas.setAttribute('aria-label', 'Ruta de navegación');

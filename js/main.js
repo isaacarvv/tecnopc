@@ -103,7 +103,13 @@ function dibujarCarrito() {
 
     const emoji = document.createElement('div');
     emoji.className = 'cart-item__emoji';
-    emoji.textContent = item.emoji;
+    const foto = document.createElement('img');
+    foto.src = 'img/products/' + item.id + '.svg';
+    foto.alt = '';
+    foto.width = 56; foto.height = 42;
+    // si la imagen no existe, vuelve al emoji guardado
+    foto.addEventListener('error', () => { foto.remove(); emoji.textContent = item.emoji; });
+    emoji.append(foto);
 
     const info = document.createElement('div');
     const nombre = document.createElement('div');

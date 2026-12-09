@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" role="img" aria-label="Monitor OLED de 27 pulgadas"><defs>
+<linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#555b75"/><stop offset="1" stop-color="#252938"/></linearGradient>
+<linearGradient id="metalH" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a2e3e"/><stop offset=".5" stop-color="#4a506a"/><stop offset="1" stop-color="#2a2e3e"/></linearGradient>
+<linearGradient id="dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d3142"/><stop offset="1" stop-color="#171a24"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffdcb8"/><stop offset=".55" stop-color="#f3b987"/><stop offset="1" stop-color="#e58f5a"/></linearGradient>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2140"/><stop offset=".55" stop-color="#5a3d52"/><stop offset="1" stop-color="#f3b987"/></linearGradient>
+<linearGradient id="wave" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset=".5" stop-color="#f43f5e"/><stop offset="1" stop-color="#f3b987"/></linearGradient>
+<radialGradient id="shadow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f3b987" stop-opacity=".9"/><stop offset="1" stop-color="#f3b987" stop-opacity="0"/></radialGradient>
+</defs><ellipse cx="120" cy="166" rx="64" ry="6" fill="url(#shadow)"/>
+<rect x="26" y="18" width="188" height="112" rx="9" fill="#12141c" stroke="#4a506a" stroke-width="1.5"/>
+<clipPath id="cm"><rect x="31" y="23" width="178" height="102" rx="5"/></clipPath>
+<g clip-path="url(#cm)"><rect x="31" y="23" width="178" height="102" fill="#0b0d14"/>
+<path d="M31 100 C70 60 100 130 140 84 S190 70 209 62 V125 H31 Z" fill="url(#wave)" opacity=".9"/>
+<path d="M31 112 C80 80 110 138 150 104 S195 92 209 88 V125 H31 Z" fill="#7c3aed" opacity=".55"/>
+<circle cx="168" cy="52" r="16" fill="#f3b987" opacity=".9"/></g>
+<rect x="112" y="130" width="16" height="22" fill="url(#metalH)"/>
+<path d="M82 156 Q82 150 90 150 H150 Q158 150 158 156 Z" fill="url(#metal)"/>
+<circle cx="120" cy="127.5" r="1.6" fill="url(#gold)"/></svg>

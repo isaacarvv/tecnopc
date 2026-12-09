@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" role="img" aria-label="Mouse gamer inalámbrico"><defs>
+<linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#555b75"/><stop offset="1" stop-color="#252938"/></linearGradient>
+<linearGradient id="metalH" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a2e3e"/><stop offset=".5" stop-color="#4a506a"/><stop offset="1" stop-color="#2a2e3e"/></linearGradient>
+<linearGradient id="dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d3142"/><stop offset="1" stop-color="#171a24"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffdcb8"/><stop offset=".55" stop-color="#f3b987"/><stop offset="1" stop-color="#e58f5a"/></linearGradient>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2140"/><stop offset=".55" stop-color="#5a3d52"/><stop offset="1" stop-color="#f3b987"/></linearGradient>
+<linearGradient id="wave" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset=".5" stop-color="#f43f5e"/><stop offset="1" stop-color="#f3b987"/></linearGradient>
+<radialGradient id="shadow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f3b987" stop-opacity=".9"/><stop offset="1" stop-color="#f3b987" stop-opacity="0"/></radialGradient>
+</defs><ellipse cx="120" cy="166" rx="50" ry="6" fill="url(#shadow)"/>
+<path d="M120 18 C150 18 166 50 166 92 C166 136 146 162 120 162 C94 162 74 136 74 92 C74 50 90 18 120 18 Z" fill="url(#metal)" stroke="#4a506a" stroke-width="1.5"/>
+<path d="M120 18 V78 M76 78 H164" stroke="#12141c" stroke-width="2.2" fill="none"/>
+<rect x="113" y="34" width="14" height="28" rx="7" fill="url(#gold)"/>
+<path d="M92 142 C108 154 132 154 148 142" stroke="url(#gold)" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<ellipse cx="120" cy="116" rx="22" ry="7" fill="url(#glow)" opacity=".5"/></svg>
