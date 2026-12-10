@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carrito de compras | TecnoPC</title>
+  <meta name="description" content="Revisa los productos de tu carrito, calcula el envío y confirma tu pedido en TecnoPC.">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://tecnopc.vercel.app/carrito.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0b0f19">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TecnoPC">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Carrito de compras | TecnoPC">
+  <meta property="og:description" content="Revisa los productos de tu carrito, calcula el envío y confirma tu pedido en TecnoPC.">
+  <meta property="og:url" content="https://tecnopc.vercel.app/carrito.html">
+  <meta property="og:image" content="https://tecnopc.vercel.app/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- La tipografía se carga sin bloquear el primer pintado -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap"></noscript>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="promo"><strong>Envío gratis</strong> en compras mayores a $100<span class="promo__extra"> · Garantía de 2 años</span></div>
+    <div class="container header__inner">
+      <a href="index.html" class="logo">Tecno<span>PC</span></a>
+      <nav class="nav" id="menu">
+        <a href="index.html#categorias">Categorías</a>
+        <a href="index.html#oferta">Ofertas</a>
+        <a href="index.html#productos">Productos</a>
+        <a href="index.html#beneficios">Por qué elegirnos</a>
+        <a href="configurador.html">Arma tu PC</a>
+        <a href="index.html#contacto" class="btn btn--small">Contacto</a>
+      </nav>
+      <div class="header__actions">
+        <button class="cart-btn" id="cart-open">
+          <span aria-hidden="true">🛒</span><span class="sr-only">Carrito:</span>
+          <span class="cart-btn__count" id="cart-count">0</span>
+        </button>
+        <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="section__head">
+          <span class="eyebrow">Tu pedido</span>
+          <h1 class="section__title">Carrito de compras</h1>
+        </div>
+
+        <div class="cart-page" id="cart-page">
+          <div class="cart-page__list">
+            <ul class="cp-items" id="cp-items"></ul>
+            <div class="empty" id="cp-empty" hidden>
+              <p>Tu carrito está vacío.</p>
+              <a class="btn" href="index.html#productos">Ver productos</a>
+            </div>
+          </div>
+
+          <aside class="summary card" id="cp-summary" aria-label="Resumen del pedido">
+            <h2>Resumen</h2>
+            <dl class="summary__rows">
+              <div><dt>Subtotal</dt><dd id="cp-subtotal">$0</dd></div>
+              <div><dt>Envío</dt><dd id="cp-envio">$0</dd></div>
+              <div class="summary__total"><dt>Total</dt><dd id="cp-total">$0</dd></div>
+            </dl>
+            <p class="summary__hint" id="cp-hint"></p>
+            <div class="progress" aria-hidden="true"><span id="cp-progress"></span></div>
+
+            <form class="form form--flat" id="checkout-form" novalidate>
+              <h3>Datos de envío</h3>
+              <label>Nombre completo
+                <input type="text" name="nombre" autocomplete="name" required>
+              </label>
+              <label>Correo
+                <input type="email" name="correo" autocomplete="email" required>
+              </label>
+              <label>Dirección
+                <input type="text" name="direccion" autocomplete="street-address" required>
+              </label>
+              <label>Ciudad
+                <input type="text" name="ciudad" autocomplete="address-level2" required>
+              </label>
+              <button type="submit" class="btn">Confirmar pedido</button>
+              <p class="form__msg" id="checkout-msg" role="status"></p>
+              <p class="summary__demo">Demostración: no se realiza ningún cobro ni se envía ningún pedido real.</p>
+            </form>
+          </aside>
+        </div>
+
+        <div class="order-done card" id="order-done" hidden>
+          <span class="eyebrow">¡Pedido registrado!</span>
+          <h2>Gracias por tu compra de prueba</h2>
+          <p id="order-text"></p>
+          <p class="summary__demo">Esto es una demostración: no se ha cobrado nada y no se enviará ningún producto.</p>
+          <a class="btn" href="index.html#productos">Seguir explorando</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer on-dark">
+    <div class="container">
+      <div class="footer__bottom">
+        <span>© <span id="year"></span> TecnoPC. Todos los derechos reservados.</span>
+        <a href="index.html">Volver al inicio</a>
+      </div>
+    </div>
+  </footer>
+
+  
+
+  <button class="to-top" id="to-top" aria-label="Volver arriba">↑</button>
+
+  <script type="module" src="js/carrito-pagina.js"></script>
+</body>
+</html>

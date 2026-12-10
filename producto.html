@@ -30,7 +30,7 @@
         <a href="index.html#oferta">Ofertas</a>
         <a href="index.html#productos">Productos</a>
         <a href="index.html#beneficios">Por qué elegirnos</a>
-        <a href="index.html#testimonios">Opiniones</a>
+        <a href="configurador.html">Arma tu PC</a>
         <a href="index.html#contacto" class="btn btn--small">Contacto</a>
       </nav>
       <div class="header__actions">
@@ -67,15 +67,12 @@
     <p class="cart__empty" id="cart-empty">Tu carrito está vacío.</p>
     <div class="cart__footer">
       <div class="cart__total"><span>Total</span><strong id="cart-total">$0</strong></div>
-      <button class="btn" id="checkout">Finalizar compra</button>
-      <p class="cart__note" id="cart-note" role="status"></p>
+      <a class="btn" id="cart-checkout" href="carrito.html" hidden>Ver carrito y finalizar</a>
     </div>
   </aside>
 
   <button class="to-top" id="to-top" aria-label="Volver arriba">↑</button>
 
-  <script src="js/productos.js" defer></script>
-  <script src="js/producto.js" defer></script>
-  <script src="js/main.js" defer></script>
+  <script type="module" src="js/producto.js"></script>
 </body>
 </html>

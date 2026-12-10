@@ -40,7 +40,7 @@
         <a href="#oferta">Ofertas</a>
         <a href="#productos">Productos</a>
         <a href="#beneficios">Por qué elegirnos</a>
-        <a href="#testimonios">Opiniones</a>
+        <a href="configurador.html">Arma tu PC</a>
         <a href="#contacto" class="btn btn--small">Contacto</a>
       </nav>
       <div class="header__actions">
@@ -72,26 +72,7 @@
           </div>
         </div>
 
-        <div class="hero__visual">
-          <article class="card product product--featured" data-id="workstation-x1" data-name="Workstation X1" data-price="2499" data-emoji="🖥️">
-            <div class="product__top">
-              <span class="chip chip--violet">Destacado</span>
-              <span class="chip chip--stock">En stock</span>
-            </div>
-            <div class="product__img"><img src="img/products/workstation-x1.svg" alt="Workstation X1" width="240" height="180"></div>
-            <h2 class="product__title">Workstation X1</h2>
-            <ul class="specs">
-              <li><span>CPU</span><strong>Ryzen 9 7950X</strong></li>
-              <li><span>GPU</span><strong>RTX 4070 Ti</strong></li>
-              <li><span>RAM</span><strong>64 GB DDR5</strong></li>
-              <li><span>SSD</span><strong>2 TB NVMe</strong></li>
-            </ul>
-            <div class="product__footer">
-              <span class="price">$2,499</span>
-              <button class="btn btn--small add-to-cart">Añadir</button>
-            </div>
-          </article>
-        </div>
+        <div class="hero__visual" id="hero-featured"></div>
       </div>
     </section>
 
@@ -134,23 +115,23 @@
     <!-- OFERTA DEL DÍA -->
     <section class="section section--alt" id="oferta">
       <div class="container">
-        <div class="deal on-dark" data-id="ssd-1tb" data-name="SSD NVMe 1 TB" data-price="79" data-emoji="💾">
-          <div class="deal__visual" aria-hidden="true"><img src="img/products/ssd-1tb.svg" alt="" width="240" height="180" loading="lazy"></div>
+        <div class="deal on-dark" id="deal" hidden>
+          <div class="deal__visual" aria-hidden="true"><img id="deal-img" src="img/products/ssd-1tb.svg" alt="" width="240" height="180"></div>
           <div class="deal__body">
             <span class="chip chip--sale">Oferta del día</span>
-            <h2 class="section__title">SSD NVMe 1 TB · hasta 7,000 MB/s</h2>
-            <p>Carga tus juegos y programas en segundos. Compatible con PC y consolas.</p>
+            <h2 class="section__title" id="deal-title"></h2>
+            <p id="deal-text"></p>
             <div class="deal__price">
-              <span class="price">$79</span>
-              <s class="price-was">$119</s>
-              <span class="chip chip--sale">-34%</span>
+              <span class="price" id="deal-price"></span>
+              <s class="price-was" id="deal-was"></s>
+              <span class="chip chip--sale" id="deal-off"></span>
             </div>
             <div class="countdown" role="timer" aria-label="Tiempo restante de la oferta">
               <div><strong id="cd-h">00</strong><span>Horas</span></div>
               <div><strong id="cd-m">00</strong><span>Min</span></div>
               <div><strong id="cd-s">00</strong><span>Seg</span></div>
             </div>
-            <button class="btn add-to-cart">Añadir al carrito</button>
+            <button class="btn add-to-cart" type="button">Añadir al carrito</button>
           </div>
         </div>
       </div>
@@ -163,158 +144,35 @@
           <span class="eyebrow">Equipos y componentes</span>
           <h2 class="section__title">Productos destacados</h2>
         </div>
-        <div class="filters" role="group" aria-label="Filtrar productos por categoría">
-          <button class="filter is-active" data-filter="all" aria-pressed="true">Todos</button>
-          <button class="filter" data-filter="laptops" aria-pressed="false">Laptops</button>
-          <button class="filter" data-filter="pcs" aria-pressed="false">PCs</button>
-          <button class="filter" data-filter="gaming" aria-pressed="false">Gaming</button>
-          <button class="filter" data-filter="accesorios" aria-pressed="false">Accesorios</button>
+        <div class="toolbar">
+          <div class="filters" role="group" aria-label="Filtrar productos por categoría">
+            <button class="filter is-active" data-filter="all" aria-pressed="true">Todos</button>
+            <button class="filter" data-filter="laptops" aria-pressed="false">Laptops</button>
+            <button class="filter" data-filter="pcs" aria-pressed="false">PCs</button>
+            <button class="filter" data-filter="gaming" aria-pressed="false">Gaming</button>
+            <button class="filter" data-filter="accesorios" aria-pressed="false">Accesorios</button>
+          </div>
+          <div class="toolbar__tools">
+            <label class="field field--search">
+              <span class="sr-only">Buscar productos</span>
+              <input type="search" id="search" placeholder="Buscar productos…" autocomplete="off">
+            </label>
+            <label class="field field--select">
+              <span class="sr-only">Ordenar por</span>
+              <select id="sort">
+                <option value="destacados">Destacados</option>
+                <option value="precio-asc">Precio: menor a mayor</option>
+                <option value="precio-desc">Precio: mayor a menor</option>
+                <option value="nombre">Nombre A–Z</option>
+              </select>
+            </label>
+          </div>
         </div>
-        <div class="grid grid--4">
-          <article class="card product" data-id="laptop-14" data-category="laptops" data-name="Laptop UltraBook 14&quot;" data-price="749" data-emoji="💻">
-            <div class="product__top">
-              <span class="eyebrow">Laptops</span>
-              <span class="chip chip--stock">En stock</span>
-            </div>
-            <div class="product__img"><img src="img/products/laptop-14.svg" alt="Laptop UltraBook 14&quot;" width="240" height="180" loading="lazy"></div>
-            <h3>Laptop UltraBook 14"</h3>
-            <ul class="specs">
-              <li><span>CPU</span><strong>Core i5</strong></li>
-              <li><span>RAM</span><strong>16 GB</strong></li>
-              <li><span>SSD</span><strong>512 GB</strong></li>
-              <li><span>Batería</span><strong>12 h</strong></li>
-            </ul>
-            <div class="product__footer">
-              <span class="price">$749</span>
-              <button class="btn btn--small add-to-cart">Añadir</button>
-            </div>
-          </article>
-          <article class="card product" data-id="laptop-pro-16" data-category="laptops" data-name="Laptop Pro 16&quot;" data-price="1099" data-emoji="💻">
-            <div class="product__top">
-              <span class="eyebrow">Laptops</span>
-              <span class="chip chip--stock">En stock</span>
-            </div>
-            <div class="product__img"><img src="img/products/laptop-pro-16.svg" alt="Laptop Pro 16&quot;" width="240" height="180" loading="lazy"></div>
-            <h3>Laptop Pro 16"</h3>
-            <ul class="specs">
-              <li><span>CPU</span><strong>Core i7</strong></li>
-              <li><span>RAM</span><strong>32 GB</strong></li>
-              <li><span>SSD</span><strong>1 TB</strong></li>
-              <li><span>Pantalla</span><strong>16" 2.5K</strong></li>
-            </ul>
-            <div class="product__footer">
-              <span class="price">$1,099</span>
-              <button class="btn btn--small add-to-cart">Añadir</button>
-            </div>
-          </article>
-          <article class="card product" data-id="pc-oficina" data-category="pcs" data-name="Mini PC Oficina" data-price="549" data-emoji="🖥️">
-            <div class="product__top">
-              <span class="eyebrow">PCs</span>
-              <span class="chip chip--stock">En stock</span>
-            </div>
-            <div class="product__img"><img src="img/products/pc-oficina.svg" alt="Mini PC Oficina" width="240" height="180" loading="lazy"></div>
-            <h3>Mini PC Oficina</h3>
-            <ul class="specs">
-              <li><span>CPU</span><strong>Core i5</strong></li>
-              <li><span>RAM</span><strong>16 GB</strong></li>
-              <li><span>SSD</span><strong>512 GB</strong></li>
-              <li><span>Formato</span><strong>Mini</strong></li>
-            </ul>
-            <div class="product__footer">
-              <span class="price">$549</span>
-              <button class="btn btn--small add-to-cart">Añadir</button>
-            </div>
-          </article>
-          <article class="card product" data-id="pc-gamer" data-category="gaming" data-name="PC Gamer RTX Pro" data-price="1299" data-emoji="🎮">
-            <div class="product__top">
-              <span class="eyebrow">Gaming</span>
-              <span class="chip chip--violet">Más vendido</span>
-            </div>
-            <div class="product__img"><img src="img/products/pc-gamer.svg" alt="PC Gamer RTX Pro" width="240" height="180" loading="lazy"></div>
-            <h3>PC Gamer RTX Pro</h3>
-            <ul class="specs">
-              <li><span>CPU</span><strong>Ryzen 7</strong></li>
-              <li><span>GPU</span><strong>RTX 4060</strong></li>
-              <li><span>RAM</span><strong>32 GB</strong></li>
-              <li><span>SSD</span><strong>1 TB</strong></li>
-            </ul>
-            <div class="product__footer">
-              <span class="price-block"><s class="price-was">$1,499</s><span class="price">$1,299</span></span>
-              <button class="btn btn--small add-to-cart">Añadir</button>
-            </div>
-          </article>
-          <article class="card product" data-id="mouse-gamer" data-category="gaming" data-name="Mouse gamer inalámbrico" data-price="59" data-emoji="🖱️">
-            <div class="product__top">
-              <span class="eyebrow">Gaming</span>
-              <span class="chip chip--stock">En stock</span>
-            </div>
-            <div class="product__img"><img src="img/products/mouse-gamer.svg" alt="Mouse gamer inalámbrico" width="240" height="180" loading="lazy"></div>
-            <h3>Mouse gamer inalámbrico</h3>
-            <ul class="specs">
-              <li><span>Sensor</span><strong>26K DPI</strong></li>
-              <li><span>Conexión</span><strong>2.4G / BT</strong></li>
-              <li><span>Peso</span><strong>63 g</strong></li>
-              <li><span>Batería</span><strong>70 h</strong></li>
-            </ul>
-            <div class="product__footer">
-              <span class="price">$59</span>
-              <button class="btn btn--small add-to-cart">Añadir</button>
-            </div>
-          </article>
-          <article class="card product" data-id="monitor-oled" data-category="accesorios" data-name="Monitor OLED 27&quot;" data-price="549" data-emoji="📺">
-            <div class="product__top">
-              <span class="eyebrow">Accesorios</span>
-              <span class="chip chip--sale">-15%</span>
-            </div>
-            <div class="product__img"><img src="img/products/monitor-oled.svg" alt="Monitor OLED 27&quot;" width="240" height="180" loading="lazy"></div>
-            <h3>Monitor OLED 27"</h3>
-            <ul class="specs">
-              <li><span>Panel</span><strong>OLED QHD</strong></li>
-              <li><span>Refresco</span><strong>240 Hz</strong></li>
-              <li><span>Respuesta</span><strong>0,03 ms</strong></li>
-              <li><span>HDR</span><strong>Sí</strong></li>
-            </ul>
-            <div class="product__footer">
-              <span class="price-block"><s class="price-was">$649</s><span class="price">$549</span></span>
-              <button class="btn btn--small add-to-cart">Añadir</button>
-            </div>
-          </article>
-          <article class="card product" data-id="teclado-rgb" data-category="accesorios" data-name="Teclado mecánico RGB" data-price="69" data-emoji="⌨️">
-            <div class="product__top">
-              <span class="eyebrow">Accesorios</span>
-              <span class="chip chip--stock">En stock</span>
-            </div>
-            <div class="product__img"><img src="img/products/teclado-rgb.svg" alt="Teclado mecánico RGB" width="240" height="180" loading="lazy"></div>
-            <h3>Teclado mecánico RGB</h3>
-            <ul class="specs">
-              <li><span>Switches</span><strong>Rojos</strong></li>
-              <li><span>Layout</span><strong>Español</strong></li>
-              <li><span>Luces</span><strong>RGB 16M</strong></li>
-              <li><span>Conexión</span><strong>USB-C</strong></li>
-            </ul>
-            <div class="product__footer">
-              <span class="price">$69</span>
-              <button class="btn btn--small add-to-cart">Añadir</button>
-            </div>
-          </article>
-          <article class="card product" data-id="auriculares-71" data-category="accesorios" data-name="Auriculares 7.1" data-price="89" data-emoji="🎧">
-            <div class="product__top">
-              <span class="eyebrow">Accesorios</span>
-              <span class="chip chip--stock">En stock</span>
-            </div>
-            <div class="product__img"><img src="img/products/auriculares-71.svg" alt="Auriculares 7.1" width="240" height="180" loading="lazy"></div>
-            <h3>Auriculares 7.1</h3>
-            <ul class="specs">
-              <li><span>Sonido</span><strong>Envolvente 7.1</strong></li>
-              <li><span>Micrófono</span><strong>Con cancelación</strong></li>
-              <li><span>Conexión</span><strong>USB / BT</strong></li>
-              <li><span>Batería</span><strong>40 h</strong></li>
-            </ul>
-            <div class="product__footer">
-              <span class="price">$89</span>
-              <button class="btn btn--small add-to-cart">Añadir</button>
-            </div>
-          </article>
+        <p class="results" id="results" role="status"></p>
+        <div class="grid grid--4" id="product-grid"></div>
+        <div class="empty" id="no-results" hidden>
+          <p>No encontramos productos con esos criterios.</p>
+          <button type="button" class="btn btn--ghost" id="reset-filters">Limpiar filtros</button>
         </div>
       </div>
     </section>
@@ -325,15 +183,15 @@
         <div class="cta-band on-dark">
           <div>
             <span class="eyebrow">Armado a medida</span>
-            <h2 class="section__title">Arma tu PC ideal con un especialista</h2>
-            <p>Dinos para qué la vas a usar y tu presupuesto. Nosotros verificamos la compatibilidad de cada pieza y la dejamos lista para usar.</p>
-            <a href="#contacto" class="btn">Empezar ahora</a>
+            <h2 class="section__title">Arma tu PC ideal y mira el precio al instante</h2>
+            <p>Elige procesador, memoria y almacenamiento, y el total se actualiza solo. Nosotros verificamos la compatibilidad de cada pieza y la dejamos lista para usar.</p>
+            <a href="configurador.html" class="btn">Armar mi PC</a>
           </div>
           <ul class="cta-band__steps">
             <li><span>Paso 1</span>Procesador</li>
-            <li><span>Paso 2</span>Tarjeta gráfica</li>
+            <li><span>Paso 2</span>Memoria RAM</li>
             <li><span>Paso 3</span>Almacenamiento</li>
-            <li><span>Paso 4</span>Gabinete y envío</li>
+            <li><span>Paso 4</span>Añádela al carrito</li>
           </ul>
         </div>
       </div>
@@ -425,7 +283,7 @@
           <ul>
             <li><a href="#categorias">Categorías</a></li>
             <li><a href="#productos">Productos</a></li>
-            <li><a href="#configurador">Arma tu PC</a></li>
+            <li><a href="configurador.html">Arma tu PC</a></li>
           </ul>
         </div>
         <div>
@@ -455,13 +313,12 @@
     <p class="cart__empty" id="cart-empty">Tu carrito está vacío.</p>
     <div class="cart__footer">
       <div class="cart__total"><span>Total</span><strong id="cart-total">$0</strong></div>
-      <button class="btn" id="checkout">Finalizar compra</button>
-      <p class="cart__note" id="cart-note" role="status"></p>
+      <a class="btn" id="cart-checkout" href="carrito.html" hidden>Ver carrito y finalizar</a>
     </div>
   </aside>
 
   <button class="to-top" id="to-top" aria-label="Volver arriba">↑</button>
 
-  <script src="js/main.js" defer></script>
+  <script type="module" src="js/tienda.js"></script>
 </body>
 </html>

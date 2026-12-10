@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arma tu PC a medida | TecnoPC</title>
+  <meta name="description" content="Elige procesador, memoria RAM y almacenamiento y mira cómo se suma el precio de tu PC a medida al instante. Armado y probado por TecnoPC.">
+  <link rel="canonical" href="https://tecnopc.vercel.app/configurador.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0b0f19">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TecnoPC">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Arma tu PC a medida | TecnoPC">
+  <meta property="og:description" content="Elige procesador, memoria RAM y almacenamiento y mira cómo se suma el precio de tu PC a medida al instante. Armado y probado por TecnoPC.">
+  <meta property="og:url" content="https://tecnopc.vercel.app/configurador.html">
+  <meta property="og:image" content="https://tecnopc.vercel.app/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- La tipografía se carga sin bloquear el primer pintado -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap"></noscript>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="has-bar">
+
+  <header class="header">
+    <div class="promo"><strong>Envío gratis</strong> en compras mayores a $100<span class="promo__extra"> · Garantía de 2 años</span></div>
+    <div class="container header__inner">
+      <a href="index.html" class="logo">Tecno<span>PC</span></a>
+      <nav class="nav" id="menu">
+        <a href="index.html#categorias">Categorías</a>
+        <a href="index.html#oferta">Ofertas</a>
+        <a href="index.html#productos">Productos</a>
+        <a href="index.html#beneficios">Por qué elegirnos</a>
+        <a href="configurador.html">Arma tu PC</a>
+        <a href="index.html#contacto" class="btn btn--small">Contacto</a>
+      </nav>
+      <div class="header__actions">
+        <button class="cart-btn" id="cart-open">
+          <span aria-hidden="true">🛒</span><span class="sr-only">Carrito:</span>
+          <span class="cart-btn__count" id="cart-count">0</span>
+        </button>
+        <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="section__head">
+          <span class="eyebrow">Armado a medida</span>
+          <h1 class="section__title">Arma tu PC ideal</h1>
+          <p>Elige cada componente y mira cómo cambia el precio al instante. Elegimos la placa compatible con tu procesador, armamos el equipo y lo probamos antes de enviarlo.</p>
+        </div>
+
+        <div class="builder">
+          <div class="builder__steps" id="builder-steps"></div>
+
+          <aside class="summary card" aria-label="Resumen de tu configuración">
+            <h2>Tu configuración</h2>
+            <ul class="sum-list" id="sum-list"></ul>
+            <dl class="summary__rows">
+              <div class="summary__total"><dt>Total</dt><dd id="sum-total">$0</dd></div>
+            </dl>
+
+            <div class="meter-block">
+              <div class="meter-block__head"><span>Rendimiento estimado</span><strong id="meter-text"></strong></div>
+              <div class="meter" aria-hidden="true"><span id="meter-fill"></span></div>
+              <p class="meter-block__level" id="meter-level"></p>
+              <p class="summary__demo">Estimación orientativa según los componentes elegidos.</p>
+            </div>
+
+            <button type="button" class="btn add-build">Añadir al carrito</button>
+            <p class="form__msg ok" id="build-note" role="status"></p>
+            <a class="summary__link" href="index.html#contacto">¿Dudas? Pide asesoría gratis</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Barra fija con el total (solo en móvil) -->
+    <div class="builder-bar" aria-hidden="false">
+      <div><span>Total</span><strong id="bar-total">$0</strong></div>
+      <button type="button" class="btn add-build">Añadir al carrito</button>
+    </div>
+  </main>
+
+  <footer class="footer on-dark">
+    <div class="container">
+      <div class="footer__bottom">
+        <span>© <span id="year"></span> TecnoPC. Todos los derechos reservados.</span>
+        <a href="index.html">Volver al inicio</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart" id="cart" aria-label="Carrito de compras">
+    <div class="cart__header">
+      <h2>Tu carrito</h2>
+      <button class="cart__close" id="cart-close" aria-label="Cerrar carrito">✕</button>
+    </div>
+    <ul class="cart__items" id="cart-items"></ul>
+    <p class="cart__empty" id="cart-empty">Tu carrito está vacío.</p>
+    <div class="cart__footer">
+      <div class="cart__total"><span>Total</span><strong id="cart-total">$0</strong></div>
+      <a class="btn" id="cart-checkout" href="carrito.html" hidden>Ver carrito y finalizar</a>
+    </div>
+  </aside>
+
+  <button class="to-top" id="to-top" aria-label="Volver arriba">↑</button>
+
+  <script type="module" src="js/configurador.js"></script>
+</body>
+</html>

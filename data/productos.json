@@ -1,0 +1,312 @@
+[
+  {
+    "id": "laptop-14",
+    "nombre": "Laptop UltraBook 14\"",
+    "categoria": "laptops",
+    "precio": 749,
+    "descripcion": "Ligera, rápida y con batería para toda la jornada. Ideal para estudiar, trabajar y moverte sin cargador.",
+    "specs": [
+      {
+        "nombre": "CPU",
+        "valor": "Core i5"
+      },
+      {
+        "nombre": "RAM",
+        "valor": "16 GB"
+      },
+      {
+        "nombre": "SSD",
+        "valor": "512 GB"
+      },
+      {
+        "nombre": "Batería",
+        "valor": "12 h"
+      },
+      {
+        "nombre": "Pantalla",
+        "valor": "14\" Full HD"
+      },
+      {
+        "nombre": "Peso",
+        "valor": "1,3 kg"
+      }
+    ]
+  },
+  {
+    "id": "laptop-pro-16",
+    "nombre": "Laptop Pro 16\"",
+    "categoria": "laptops",
+    "precio": 1099,
+    "etiqueta": "Nuevo",
+    "descripcion": "Pantalla grande 2.5K y potencia de sobra para diseño, edición de video y programación.",
+    "specs": [
+      {
+        "nombre": "CPU",
+        "valor": "Core i7"
+      },
+      {
+        "nombre": "RAM",
+        "valor": "32 GB"
+      },
+      {
+        "nombre": "SSD",
+        "valor": "1 TB"
+      },
+      {
+        "nombre": "Pantalla",
+        "valor": "16\" 2.5K"
+      },
+      {
+        "nombre": "Batería",
+        "valor": "10 h"
+      },
+      {
+        "nombre": "Peso",
+        "valor": "1,9 kg"
+      }
+    ]
+  },
+  {
+    "id": "pc-oficina",
+    "nombre": "Mini PC Oficina",
+    "categoria": "pcs",
+    "precio": 549,
+    "etiqueta": "Nuevo",
+    "descripcion": "Un equipo compacto y silencioso que cabe detrás del monitor. Perfecto para oficina y negocio.",
+    "specs": [
+      {
+        "nombre": "CPU",
+        "valor": "Core i5"
+      },
+      {
+        "nombre": "RAM",
+        "valor": "16 GB"
+      },
+      {
+        "nombre": "SSD",
+        "valor": "512 GB"
+      },
+      {
+        "nombre": "Formato",
+        "valor": "Mini"
+      },
+      {
+        "nombre": "Puertos",
+        "valor": "USB-C, HDMI, LAN"
+      },
+      {
+        "nombre": "Garantía",
+        "valor": "2 años"
+      }
+    ]
+  },
+  {
+    "id": "pc-gamer",
+    "nombre": "PC Gamer RTX Pro",
+    "categoria": "gaming",
+    "precio": 1299,
+    "anterior": 1499,
+    "etiqueta": "Más vendido",
+    "descripcion": "Rendimiento para jugar en alta calidad y trabajar con cargas pesadas. Armada y probada por nuestro equipo.",
+    "specs": [
+      {
+        "nombre": "CPU",
+        "valor": "Ryzen 7"
+      },
+      {
+        "nombre": "GPU",
+        "valor": "RTX 4060"
+      },
+      {
+        "nombre": "RAM",
+        "valor": "32 GB"
+      },
+      {
+        "nombre": "SSD",
+        "valor": "1 TB"
+      },
+      {
+        "nombre": "Refrigeración",
+        "valor": "Líquida 240 mm"
+      },
+      {
+        "nombre": "Garantía",
+        "valor": "2 años"
+      }
+    ]
+  },
+  {
+    "id": "workstation-x1",
+    "nombre": "Workstation X1",
+    "categoria": "pcs",
+    "precio": 2499,
+    "etiqueta": "Destacado",
+    "destacado": true,
+    "descripcion": "Potencia de estación de trabajo para render, edición 4K y modelado 3D. Armada, probada y lista para usar.",
+    "specs": [
+      {
+        "nombre": "CPU",
+        "valor": "Ryzen 9 7950X"
+      },
+      {
+        "nombre": "GPU",
+        "valor": "RTX 4070 Ti"
+      },
+      {
+        "nombre": "RAM",
+        "valor": "64 GB DDR5"
+      },
+      {
+        "nombre": "SSD",
+        "valor": "2 TB NVMe"
+      },
+      {
+        "nombre": "Refrigeración",
+        "valor": "Líquida 360 mm"
+      },
+      {
+        "nombre": "Garantía",
+        "valor": "2 años"
+      }
+    ]
+  },
+  {
+    "id": "mouse-gamer",
+    "nombre": "Mouse gamer inalámbrico",
+    "categoria": "gaming",
+    "precio": 59,
+    "etiqueta": "Nuevo",
+    "descripcion": "Preciso, ligero y con una batería que casi no tendrás que cargar.",
+    "specs": [
+      {
+        "nombre": "Sensor",
+        "valor": "26K DPI"
+      },
+      {
+        "nombre": "Conexión",
+        "valor": "2.4G / Bluetooth"
+      },
+      {
+        "nombre": "Peso",
+        "valor": "63 g"
+      },
+      {
+        "nombre": "Batería",
+        "valor": "70 h"
+      }
+    ]
+  },
+  {
+    "id": "monitor-oled",
+    "nombre": "Monitor OLED 27\"",
+    "categoria": "accesorios",
+    "precio": 549,
+    "anterior": 649,
+    "etiqueta": "-15%",
+    "descripcion": "Negros perfectos, colores intensos y respuesta instantánea. Para jugar, crear y disfrutar.",
+    "specs": [
+      {
+        "nombre": "Panel",
+        "valor": "OLED QHD"
+      },
+      {
+        "nombre": "Refresco",
+        "valor": "240 Hz"
+      },
+      {
+        "nombre": "Respuesta",
+        "valor": "0,03 ms"
+      },
+      {
+        "nombre": "HDR",
+        "valor": "Sí"
+      },
+      {
+        "nombre": "Entradas",
+        "valor": "HDMI 2.1, DisplayPort"
+      }
+    ]
+  },
+  {
+    "id": "teclado-rgb",
+    "nombre": "Teclado mecánico RGB",
+    "categoria": "accesorios",
+    "precio": 69,
+    "descripcion": "Escritura firme y rápida, con iluminación RGB personalizable.",
+    "specs": [
+      {
+        "nombre": "Switches",
+        "valor": "Rojos"
+      },
+      {
+        "nombre": "Layout",
+        "valor": "Español"
+      },
+      {
+        "nombre": "Luces",
+        "valor": "RGB 16M"
+      },
+      {
+        "nombre": "Conexión",
+        "valor": "USB-C"
+      }
+    ]
+  },
+  {
+    "id": "auriculares-71",
+    "nombre": "Auriculares 7.1",
+    "categoria": "accesorios",
+    "precio": 89,
+    "etiqueta": "Nuevo",
+    "descripcion": "Sonido envolvente y micrófono con cancelación de ruido para jugar o hacer videollamadas.",
+    "specs": [
+      {
+        "nombre": "Sonido",
+        "valor": "Envolvente 7.1"
+      },
+      {
+        "nombre": "Micrófono",
+        "valor": "Con cancelación"
+      },
+      {
+        "nombre": "Conexión",
+        "valor": "USB / Bluetooth"
+      },
+      {
+        "nombre": "Batería",
+        "valor": "40 h"
+      }
+    ]
+  },
+  {
+    "id": "ssd-1tb",
+    "nombre": "SSD NVMe 1 TB",
+    "categoria": "accesorios",
+    "precio": 79,
+    "anterior": 119,
+    "etiqueta": "-34%",
+    "descripcion": "Arranca en segundos y carga tus juegos y programas mucho más rápido. Oferta del día.",
+    "specs": [
+      {
+        "nombre": "Capacidad",
+        "valor": "1 TB"
+      },
+      {
+        "nombre": "Interfaz",
+        "valor": "NVMe PCIe 4.0"
+      },
+      {
+        "nombre": "Lectura",
+        "valor": "7,000 MB/s"
+      },
+      {
+        "nombre": "Garantía",
+        "valor": "5 años"
+      }
+    ],
+    "oferta": {
+      "titulo": "SSD NVMe 1 TB · hasta 7,000 MB/s",
+      "texto": "Carga tus juegos y programas en segundos. Compatible con PC y consolas."
+    }
+  }
+]

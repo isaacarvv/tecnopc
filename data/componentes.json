@@ -1,0 +1,41 @@
+{
+  "base": {
+    "nombre": "Base del equipo",
+    "detalle": "Gabinete con ventilación, placa madre compatible con tu procesador, fuente de 650 W certificada y ensamblaje.",
+    "precio": 320
+  },
+  "pasos": [
+    {
+      "id": "cpu",
+      "titulo": "Procesador",
+      "opciones": [
+        { "id": "r5-7600", "nombre": "AMD Ryzen 5 7600", "detalle": "6 núcleos · hasta 5.1 GHz", "precio": 229, "puntos": 55 },
+        { "id": "i5-14600k", "nombre": "Intel Core i5-14600K", "detalle": "14 núcleos · hasta 5.3 GHz", "precio": 319, "puntos": 72 },
+        { "id": "r7-7700x", "nombre": "AMD Ryzen 7 7700X", "detalle": "8 núcleos · hasta 5.4 GHz", "precio": 339, "puntos": 80 },
+        { "id": "r9-7950x", "nombre": "AMD Ryzen 9 7950X", "detalle": "16 núcleos · hasta 5.7 GHz", "precio": 549, "puntos": 100 }
+      ],
+      "porDefecto": "r5-7600"
+    },
+    {
+      "id": "ram",
+      "titulo": "Memoria RAM",
+      "opciones": [
+        { "id": "16gb", "nombre": "16 GB DDR5", "detalle": "5600 MHz · 2 × 8 GB", "precio": 59, "puntos": 45 },
+        { "id": "32gb", "nombre": "32 GB DDR5", "detalle": "6000 MHz · 2 × 16 GB", "precio": 109, "puntos": 75 },
+        { "id": "64gb", "nombre": "64 GB DDR5", "detalle": "6000 MHz · 2 × 32 GB", "precio": 219, "puntos": 100 }
+      ],
+      "porDefecto": "32gb"
+    },
+    {
+      "id": "disco",
+      "titulo": "Almacenamiento",
+      "opciones": [
+        { "id": "512gb", "nombre": "512 GB NVMe", "detalle": "PCIe 4.0 · hasta 5,000 MB/s", "precio": 45, "puntos": 55 },
+        { "id": "1tb", "nombre": "1 TB NVMe", "detalle": "PCIe 4.0 · hasta 7,000 MB/s", "precio": 79, "puntos": 80 },
+        { "id": "2tb", "nombre": "2 TB NVMe", "detalle": "PCIe 4.0 · hasta 7,000 MB/s", "precio": 149, "puntos": 100 }
+      ],
+      "porDefecto": "1tb"
+    }
+  ],
+  "pesos": { "cpu": 0.6, "ram": 0.2, "disco": 0.2 }
+}
