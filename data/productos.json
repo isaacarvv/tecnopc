@@ -103,7 +103,7 @@
   {
     "id": "pc-gamer",
     "nombre": "PC Gamer RTX Pro",
-    "categoria": "gaming",
+    "categoria": "pcs",
     "precio": 1299,
     "anterior": 1499,
     "etiqueta": "Más vendido",
@@ -173,7 +173,7 @@
   {
     "id": "mouse-gamer",
     "nombre": "Mouse gamer inalámbrico",
-    "categoria": "gaming",
+    "categoria": "perifericos",
     "precio": 59,
     "etiqueta": "Nuevo",
     "descripcion": "Preciso, ligero y con una batería que casi no tendrás que cargar.",
@@ -199,7 +199,7 @@
   {
     "id": "monitor-oled",
     "nombre": "Monitor OLED 27\"",
-    "categoria": "accesorios",
+    "categoria": "monitores",
     "precio": 549,
     "anterior": 649,
     "etiqueta": "-15%",
@@ -230,7 +230,7 @@
   {
     "id": "teclado-rgb",
     "nombre": "Teclado mecánico RGB",
-    "categoria": "accesorios",
+    "categoria": "perifericos",
     "precio": 69,
     "descripcion": "Escritura firme y rápida, con iluminación RGB personalizable.",
     "specs": [
@@ -255,7 +255,7 @@
   {
     "id": "auriculares-71",
     "nombre": "Auriculares 7.1",
-    "categoria": "accesorios",
+    "categoria": "perifericos",
     "precio": 89,
     "etiqueta": "Nuevo",
     "descripcion": "Sonido envolvente y micrófono con cancelación de ruido para jugar o hacer videollamadas.",
@@ -281,7 +281,7 @@
   {
     "id": "ssd-1tb",
     "nombre": "SSD NVMe 1 TB",
-    "categoria": "accesorios",
+    "categoria": "m2",
     "precio": 79,
     "anterior": 119,
     "etiqueta": "-34%",
@@ -308,5 +308,485 @@
       "titulo": "SSD NVMe 1 TB · hasta 7,000 MB/s",
       "texto": "Carga tus juegos y programas en segundos. Compatible con PC y consolas."
     }
+  },
+  {
+    "id": "cpu-r5-7600",
+    "nombre": "AMD Ryzen 5 7600",
+    "categoria": "procesadores",
+    "precio": 229,
+    "etiqueta": "Más vendido",
+    "descripcion": "Seis núcleos Zen 4 para jugar y trabajar con fluidez a un precio muy razonable.",
+    "specs": [
+      {
+        "nombre": "Núcleos",
+        "valor": "6 / 12 hilos"
+      },
+      {
+        "nombre": "Frecuencia",
+        "valor": "hasta 5.1 GHz"
+      },
+      {
+        "nombre": "Socket",
+        "valor": "AM5"
+      },
+      {
+        "nombre": "TDP",
+        "valor": "65 W"
+      }
+    ]
+  },
+  {
+    "id": "cpu-i5-14600k",
+    "nombre": "Intel Core i5-14600K",
+    "categoria": "procesadores",
+    "precio": 319,
+    "descripcion": "Equilibrio ideal entre juegos y productividad, con multiplicador desbloqueado.",
+    "specs": [
+      {
+        "nombre": "Núcleos",
+        "valor": "14 (6P + 8E)"
+      },
+      {
+        "nombre": "Frecuencia",
+        "valor": "hasta 5.3 GHz"
+      },
+      {
+        "nombre": "Socket",
+        "valor": "LGA1700"
+      },
+      {
+        "nombre": "TDP",
+        "valor": "125 W"
+      }
+    ]
+  },
+  {
+    "id": "cpu-r7-7700x",
+    "nombre": "AMD Ryzen 7 7700X",
+    "categoria": "procesadores",
+    "precio": 339,
+    "descripcion": "Ocho núcleos de alto rendimiento para jugar a máxima velocidad y crear contenido.",
+    "specs": [
+      {
+        "nombre": "Núcleos",
+        "valor": "8 / 16 hilos"
+      },
+      {
+        "nombre": "Frecuencia",
+        "valor": "hasta 5.4 GHz"
+      },
+      {
+        "nombre": "Socket",
+        "valor": "AM5"
+      },
+      {
+        "nombre": "TDP",
+        "valor": "105 W"
+      }
+    ]
+  },
+  {
+    "id": "cpu-r9-7950x",
+    "nombre": "AMD Ryzen 9 7950X",
+    "categoria": "procesadores",
+    "precio": 549,
+    "descripcion": "Dieciséis núcleos para renderizado, edición y cargas de trabajo exigentes.",
+    "specs": [
+      {
+        "nombre": "Núcleos",
+        "valor": "16 / 32 hilos"
+      },
+      {
+        "nombre": "Frecuencia",
+        "valor": "hasta 5.7 GHz"
+      },
+      {
+        "nombre": "Socket",
+        "valor": "AM5"
+      },
+      {
+        "nombre": "TDP",
+        "valor": "170 W"
+      }
+    ]
+  },
+  {
+    "id": "cpu-i9-14900k",
+    "nombre": "Intel Core i9-14900K",
+    "categoria": "procesadores",
+    "precio": 589,
+    "etiqueta": "Nuevo",
+    "descripcion": "Máximo rendimiento de Intel para entusiastas, creadores y streamers.",
+    "specs": [
+      {
+        "nombre": "Núcleos",
+        "valor": "24 (8P + 16E)"
+      },
+      {
+        "nombre": "Frecuencia",
+        "valor": "hasta 6.0 GHz"
+      },
+      {
+        "nombre": "Socket",
+        "valor": "LGA1700"
+      },
+      {
+        "nombre": "TDP",
+        "valor": "125 W"
+      }
+    ]
+  },
+  {
+    "id": "gpu-rtx-4060",
+    "nombre": "Tarjeta gráfica RTX 4060 8 GB",
+    "categoria": "graficas",
+    "precio": 299,
+    "descripcion": "Juega en 1080p con trazado de rayos y DLSS 3 con muy bajo consumo.",
+    "specs": [
+      {
+        "nombre": "Memoria",
+        "valor": "8 GB GDDR6"
+      },
+      {
+        "nombre": "Núcleos CUDA",
+        "valor": "3072"
+      },
+      {
+        "nombre": "Consumo",
+        "valor": "115 W"
+      },
+      {
+        "nombre": "Salidas",
+        "valor": "HDMI + 3 DP"
+      }
+    ]
+  },
+  {
+    "id": "gpu-rx-7800xt",
+    "nombre": "Tarjeta gráfica RX 7800 XT 16 GB",
+    "categoria": "graficas",
+    "precio": 499,
+    "etiqueta": "Más vendido",
+    "descripcion": "Mucha memoria para 1440p en ajustes altos y rendimiento excelente por precio.",
+    "specs": [
+      {
+        "nombre": "Memoria",
+        "valor": "16 GB GDDR6"
+      },
+      {
+        "nombre": "Procesadores",
+        "valor": "3840"
+      },
+      {
+        "nombre": "Consumo",
+        "valor": "263 W"
+      },
+      {
+        "nombre": "Salidas",
+        "valor": "HDMI + 3 DP"
+      }
+    ]
+  },
+  {
+    "id": "gpu-rtx-4070-super",
+    "nombre": "Tarjeta gráfica RTX 4070 Super 12 GB",
+    "categoria": "graficas",
+    "precio": 599,
+    "descripcion": "La opción más completa para jugar en 1440p con trazado de rayos.",
+    "specs": [
+      {
+        "nombre": "Memoria",
+        "valor": "12 GB GDDR6X"
+      },
+      {
+        "nombre": "Núcleos CUDA",
+        "valor": "7168"
+      },
+      {
+        "nombre": "Consumo",
+        "valor": "220 W"
+      },
+      {
+        "nombre": "Salidas",
+        "valor": "HDMI + 3 DP"
+      }
+    ]
+  },
+  {
+    "id": "gpu-rtx-4080-super",
+    "nombre": "Tarjeta gráfica RTX 4080 Super 16 GB",
+    "categoria": "graficas",
+    "precio": 999,
+    "descripcion": "Potencia para 4K, creación de contenido y trabajo con inteligencia artificial.",
+    "specs": [
+      {
+        "nombre": "Memoria",
+        "valor": "16 GB GDDR6X"
+      },
+      {
+        "nombre": "Núcleos CUDA",
+        "valor": "10240"
+      },
+      {
+        "nombre": "Consumo",
+        "valor": "320 W"
+      },
+      {
+        "nombre": "Salidas",
+        "valor": "HDMI + 3 DP"
+      }
+    ]
+  },
+  {
+    "id": "ram-16gb-ddr4",
+    "nombre": "Memoria RAM 16 GB DDR4",
+    "categoria": "memoria",
+    "precio": 39,
+    "descripcion": "Módulo DDR4 económico para renovar equipos con plataforma anterior.",
+    "specs": [
+      {
+        "nombre": "Capacidad",
+        "valor": "16 GB"
+      },
+      {
+        "nombre": "Velocidad",
+        "valor": "3200 MHz"
+      },
+      {
+        "nombre": "Tipo",
+        "valor": "DDR4"
+      },
+      {
+        "nombre": "Formato",
+        "valor": "DIMM"
+      }
+    ]
+  },
+  {
+    "id": "ram-16gb-ddr5",
+    "nombre": "Memoria RAM 16 GB DDR5",
+    "categoria": "memoria",
+    "precio": 59,
+    "descripcion": "Memoria DDR5 con disipador para sistemas de nueva generación.",
+    "specs": [
+      {
+        "nombre": "Capacidad",
+        "valor": "2 × 8 GB"
+      },
+      {
+        "nombre": "Velocidad",
+        "valor": "5600 MHz"
+      },
+      {
+        "nombre": "Tipo",
+        "valor": "DDR5"
+      },
+      {
+        "nombre": "Perfil",
+        "valor": "XMP / EXPO"
+      }
+    ]
+  },
+  {
+    "id": "ram-32gb-ddr5",
+    "nombre": "Kit de memoria RAM 32 GB DDR5",
+    "categoria": "memoria",
+    "precio": 109,
+    "etiqueta": "Más vendido",
+    "descripcion": "Kit dual-channel perfecto para jugar, editar y tener muchas pestañas abiertas.",
+    "specs": [
+      {
+        "nombre": "Capacidad",
+        "valor": "2 × 16 GB"
+      },
+      {
+        "nombre": "Velocidad",
+        "valor": "6000 MHz"
+      },
+      {
+        "nombre": "Tipo",
+        "valor": "DDR5"
+      },
+      {
+        "nombre": "Perfil",
+        "valor": "XMP / EXPO"
+      }
+    ]
+  },
+  {
+    "id": "ram-64gb-ddr5",
+    "nombre": "Kit de memoria RAM 64 GB DDR5",
+    "categoria": "memoria",
+    "precio": 219,
+    "descripcion": "Para edición de vídeo, máquinas virtuales y cargas de trabajo pesadas.",
+    "specs": [
+      {
+        "nombre": "Capacidad",
+        "valor": "2 × 32 GB"
+      },
+      {
+        "nombre": "Velocidad",
+        "valor": "6000 MHz"
+      },
+      {
+        "nombre": "Tipo",
+        "valor": "DDR5"
+      },
+      {
+        "nombre": "Perfil",
+        "valor": "XMP / EXPO"
+      }
+    ]
+  },
+  {
+    "id": "m2-512gb",
+    "nombre": "SSD M.2 NVMe 512 GB",
+    "categoria": "m2",
+    "precio": 45,
+    "descripcion": "Arranca en segundos y carga tus programas al instante en formato M.2.",
+    "specs": [
+      {
+        "nombre": "Capacidad",
+        "valor": "512 GB"
+      },
+      {
+        "nombre": "Interfaz",
+        "valor": "PCIe 4.0 x4"
+      },
+      {
+        "nombre": "Lectura",
+        "valor": "5,000 MB/s"
+      },
+      {
+        "nombre": "Formato",
+        "valor": "M.2 2280"
+      }
+    ]
+  },
+  {
+    "id": "m2-2tb",
+    "nombre": "SSD M.2 NVMe 2 TB",
+    "categoria": "m2",
+    "precio": 149,
+    "descripcion": "Espacio para toda tu biblioteca de juegos con velocidades de lectura de primer nivel.",
+    "specs": [
+      {
+        "nombre": "Capacidad",
+        "valor": "2 TB"
+      },
+      {
+        "nombre": "Interfaz",
+        "valor": "PCIe 4.0 x4"
+      },
+      {
+        "nombre": "Lectura",
+        "valor": "7,000 MB/s"
+      },
+      {
+        "nombre": "Formato",
+        "valor": "M.2 2280"
+      }
+    ]
+  },
+  {
+    "id": "m2-4tb",
+    "nombre": "SSD M.2 NVMe PCIe 5.0 4 TB",
+    "categoria": "m2",
+    "precio": 389,
+    "etiqueta": "Nuevo",
+    "descripcion": "La máxima velocidad y capacidad en M.2 para estaciones de trabajo.",
+    "specs": [
+      {
+        "nombre": "Capacidad",
+        "valor": "4 TB"
+      },
+      {
+        "nombre": "Interfaz",
+        "valor": "PCIe 5.0 x4"
+      },
+      {
+        "nombre": "Lectura",
+        "valor": "12,000 MB/s"
+      },
+      {
+        "nombre": "Formato",
+        "valor": "M.2 2280"
+      }
+    ]
+  },
+  {
+    "id": "ssd-sata-500gb",
+    "nombre": "SSD SATA 500 GB",
+    "categoria": "ssd",
+    "precio": 39,
+    "descripcion": "La mejora más sencilla para un equipo antiguo: mucho más rápido que un disco duro.",
+    "specs": [
+      {
+        "nombre": "Capacidad",
+        "valor": "500 GB"
+      },
+      {
+        "nombre": "Interfaz",
+        "valor": "SATA III"
+      },
+      {
+        "nombre": "Lectura",
+        "valor": "560 MB/s"
+      },
+      {
+        "nombre": "Formato",
+        "valor": "2.5\""
+      }
+    ]
+  },
+  {
+    "id": "ssd-sata-1tb",
+    "nombre": "SSD SATA 1 TB",
+    "categoria": "ssd",
+    "precio": 69,
+    "descripcion": "Almacenamiento SSD fiable y de gran capacidad para portátiles y PCs.",
+    "specs": [
+      {
+        "nombre": "Capacidad",
+        "valor": "1 TB"
+      },
+      {
+        "nombre": "Interfaz",
+        "valor": "SATA III"
+      },
+      {
+        "nombre": "Lectura",
+        "valor": "560 MB/s"
+      },
+      {
+        "nombre": "Formato",
+        "valor": "2.5\""
+      }
+    ]
+  },
+  {
+    "id": "hdd-4tb",
+    "nombre": "Disco duro 4 TB",
+    "categoria": "ssd",
+    "precio": 89,
+    "descripcion": "Mucho espacio para copias de seguridad, fotos y vídeo al mejor precio por terabyte.",
+    "specs": [
+      {
+        "nombre": "Capacidad",
+        "valor": "4 TB"
+      },
+      {
+        "nombre": "Velocidad",
+        "valor": "5400 RPM"
+      },
+      {
+        "nombre": "Interfaz",
+        "valor": "SATA III"
+      },
+      {
+        "nombre": "Formato",
+        "valor": "3.5\""
+      }
+    ]
   }
 ]

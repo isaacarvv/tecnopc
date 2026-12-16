@@ -2,7 +2,18 @@
 // Es la ÚNICA fuente de datos de productos de toda la web.
 import { crear, usd } from './util.js';
 
-export const NOMBRES_CATEGORIA = { laptops: 'Laptops', pcs: 'PCs', gaming: 'Gaming', accesorios: 'Accesorios' };
+export const NOMBRES_CATEGORIA = {
+  laptops: 'Laptops', pcs: 'PCs', procesadores: 'Procesadores', graficas: 'Tarjetas gráficas', memoria: 'Memoria RAM',
+  m2: 'SSD M.2 NVMe', ssd: 'SSD y discos', monitores: 'Monitores', perifericos: 'Periféricos'
+};
+
+// Las categorías se agrupan en "divisiones" para el filtro y para el catálogo
+export const GRUPOS = [
+  { id: 'equipos', nombre: 'Equipos', categorias: ['laptops', 'pcs'] },
+  { id: 'componentes', nombre: 'Componentes', categorias: ['procesadores', 'graficas', 'memoria', 'm2', 'ssd'] },
+  { id: 'perifericos', nombre: 'Monitores y periféricos', categorias: ['monitores', 'perifericos'] }
+];
+export const grupoDe = categoria => GRUPOS.find(g => g.categorias.includes(categoria));
 
 export const rutaImagen = id => `img/products/${id}.svg`;
 export const urlProducto = id => `producto.html?id=${encodeURIComponent(id)}`;

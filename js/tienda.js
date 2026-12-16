@@ -1,13 +1,15 @@
 // Página principal: dibuja el producto destacado, la oferta del día y el catálogo.
 import './layout.js';
-import { usd, normalizar } from './util.js';
-import { cargarProductos, crearTarjeta, rutaImagen, urlProducto, NOMBRES_CATEGORIA } from './catalogo.js';
+import { usd, normalizar, crear } from './util.js';
+import { cargarProductos, crearTarjeta, rutaImagen, urlProducto, NOMBRES_CATEGORIA, GRUPOS, grupoDe } from './catalogo.js';
 import { revelar } from './reveal.js';
 
 const cuadricula = document.getElementById('product-grid');
-const botonesFiltro = document.querySelectorAll('.filter');
+const botonesGrupo = document.querySelectorAll('[data-group]');
+const subfiltros = document.getElementById('cat-filters');
 
 let productos = [];
+let grupo = 'all';
 let categoria = 'all';
 let texto = '';
 let orden = 'destacados';
@@ -76,21 +78,75 @@ const ORDENES = {
   nombre: (a, b) => a.nombre.localeCompare(b.nombre, 'es')
 };
 
+function encabezado(texto, cantidad) {
+  const h = crear('h3', 'grid__group', texto);
+  h.append(crear('span', '', String(cantidad)));
+  return h;
+}
+
+// Sin búsqueda ni orden especial, el catálogo se muestra dividido en secciones con título
 function dibujarCatalogo() {
   const palabras = normalizar(texto).split(/\s+/).filter(Boolean);
+  const categoriasDelGrupo = grupo === 'all' ? null : GRUPOS.find(g => g.id === grupo).categorias;
   const visibles = productos
+    .filter(p => !categoriasDelGrupo || categoriasDelGrupo.includes(p.categoria))
     .filter(p => categoria === 'all' || p.categoria === categoria)
     .filter(p => palabras.every(w => textoDe(p).includes(w)));
   if (ORDENES[orden]) visibles.sort(ORDENES[orden]);
 
-  cuadricula.replaceChildren(...visibles.map(p => crearTarjeta(p)));
+  const hijos = [];
+  const dividir = categoria === 'all' && palabras.length === 0 && orden === 'destacados';
+  if (dividir) {
+    const secciones = grupo === 'all'
+      ? GRUPOS.map(g => ({ nombre: g.nombre, lista: visibles.filter(p => g.categorias.includes(p.categoria)) }))
+      : categoriasDelGrupo.map(c => ({ nombre: NOMBRES_CATEGORIA[c], lista: visibles.filter(p => p.categoria === c) }));
+    secciones.filter(s => s.lista.length).forEach(s => hijos.push(encabezado(s.nombre, s.lista.length), ...s.lista.map(p => crearTarjeta(p))));
+  } else {
+    hijos.push(...visibles.map(p => crearTarjeta(p)));
+  }
+  cuadricula.replaceChildren(...hijos);
+
   if (primeraVez) {
-    Array.from(cuadricula.children).forEach((t, i) => revelar(t, i % 4 * 0.1));
+    cuadricula.querySelectorAll('.product').forEach((t, i) => revelar(t, i % 4 * 0.1));
     primeraVez = false;
   }
   sinResultados.hidden = visibles.length > 0;
   contador.textContent = visibles.length === 1 ? '1 producto' : visibles.length + ' productos';
 }
+
+// Botones de grupo (fijos en el HTML) y de categoría (se generan según el grupo elegido)
+function dibujarSubfiltros() {
+  const g = GRUPOS.find(x => x.id === grupo);
+  subfiltros.hidden = !g;
+  if (!g) { subfiltros.replaceChildren(); return; }
+  const boton = (id, nombre, cantidad) => {
+    const b = crear('button', 'filter filter--sub' + (categoria === id ? ' is-active' : ''), nombre + ' ');
+    b.type = 'button'; b.dataset.cat = id; b.setAttribute('aria-pressed', categoria === id);
+    b.append(crear('span', 'filter__count', String(cantidad)));
+    b.addEventListener('click', () => elegir(grupo, id));
+    return b;
+  };
+  const cuenta = c => productos.filter(p => p.categoria === c).length;
+  subfiltros.replaceChildren(boton('all', 'Todo', g.categorias.reduce((s, c) => s + cuenta(c), 0)), ...g.categorias.map(c => boton(c, NOMBRES_CATEGORIA[c], cuenta(c))));
+}
+
+function elegir(nuevoGrupo, nuevaCategoria = 'all') {
+  grupo = nuevoGrupo; categoria = nuevaCategoria;
+  botonesGrupo.forEach(b => {
+    const activo = b.dataset.group === grupo;
+    b.classList.toggle('is-active', activo);
+    b.setAttribute('aria-pressed', activo);
+  });
+  dibujarSubfiltros();
+  dibujarCatalogo();
+}
+
+botonesGrupo.forEach(b => b.addEventListener('click', () => elegir(b.dataset.group)));
+// Las tarjetas de categoría también activan el filtro
+document.querySelectorAll('[data-filter-link]').forEach(a => a.addEventListener('click', () => {
+  const g = grupoDe(a.dataset.filterLink);
+  if (g) elegir(g.id, a.dataset.filterLink);
+}));
 
 let temporizador;
 campoBusqueda.addEventListener('input', () => {
@@ -101,23 +157,9 @@ campoOrden.addEventListener('change', () => { orden = campoOrden.value; dibujarC
 document.getElementById('reset-filters').addEventListener('click', () => {
   texto = ''; campoBusqueda.value = '';
   orden = 'destacados'; campoOrden.value = orden;
-  filtrar('all');
+  elegir('all');
   campoBusqueda.focus();
 });
-
-function filtrar(nueva) {
-  categoria = nueva;
-  botonesFiltro.forEach(b => {
-    const activo = b.dataset.filter === categoria;
-    b.classList.toggle('is-active', activo);
-    b.setAttribute('aria-pressed', activo);
-  });
-  dibujarCatalogo();
-}
-
-botonesFiltro.forEach(b => b.addEventListener('click', () => filtrar(b.dataset.filter)));
-// Las tarjetas de categoría también activan el filtro
-document.querySelectorAll('[data-filter-link]').forEach(a => a.addEventListener('click', () => filtrar(a.dataset.filterLink)));
 
 // ---------- Datos estructurados: lista de productos para buscadores ----------
 function datosEstructurados() {
