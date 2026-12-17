@@ -959,3 +959,9 @@ a.cp-item__name:hover { color: var(--accent); }
 .table tr:last-child td { border-bottom: 0; }
 .estado--pagado { color: var(--ok); font-weight: 600; }
 .estado--pendiente { color: var(--muted); }
+.estado--enviado { color: var(--accent); font-weight: 600; }
+.estado--entregado { color: var(--ok); }
+.estado--cancelado { color: #f08a8a; text-decoration: line-through; }
+.table td.acciones { white-space: nowrap; }
+.table td.acciones .btn { margin: 0 .35rem .35rem 0; }
+.btn--peligro:hover { border-color: #f08a8a; color: #f08a8a; }

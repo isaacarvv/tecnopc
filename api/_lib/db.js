@@ -22,7 +22,13 @@ const ESQUEMA = [
     creado_en   timestamptz NOT NULL DEFAULT now(),
     pagado_en   timestamptz
   )`,
-  `CREATE INDEX IF NOT EXISTS pedidos_creado_en ON pedidos (creado_en DESC)`
+  `CREATE INDEX IF NOT EXISTS pedidos_creado_en ON pedidos (creado_en DESC)`,
+  `CREATE TABLE IF NOT EXISTS limites (
+    clave   text NOT NULL,
+    ventana bigint NOT NULL,
+    cuenta  integer NOT NULL DEFAULT 0,
+    PRIMARY KEY (clave, ventana)
+  )`
 ];
 
 async function conectar() {

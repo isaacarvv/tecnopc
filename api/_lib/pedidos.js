@@ -1,5 +1,7 @@
 // Operaciones sobre la tabla de pedidos. Todo el SQL de pedidos vive aquí.
 import { consulta } from './db.js';
+import { ErrorHttp } from './http.js';
+import { TRANSICIONES } from '../../js/estados.js';
 
 const COLUMNAS = 'numero, estado, proveedor, referencia, nombre, correo, direccion, ciudad, subtotal, envio, total, lineas, creado_en, pagado_en';
 const aFecha = f => (f ? new Date(f).toISOString() : null);
@@ -38,4 +40,18 @@ export async function marcarPagado(numero) {
 export async function listarPedidos(limite = 100) {
   const filas = await consulta(`SELECT ${COLUMNAS} FROM pedidos ORDER BY creado_en DESC LIMIT $1`, [limite]);
   return filas.map(formato);
+}
+
+// Cambio de estado desde el panel. Solo se permiten los saltos de TRANSICIONES; el UPDATE exige que el
+// estado siga siendo el que se leyó, así dos clics a la vez no se pisan.
+export async function cambiarEstado(numero, nuevo) {
+  const actual = await obtenerPedido(numero);
+  if (!actual) throw new ErrorHttp(404, 'Pedido no encontrado.');
+  if (!(TRANSICIONES[actual.estado] || []).includes(nuevo)) {
+    throw new ErrorHttp(409, `No se puede pasar de "${actual.estado}" a "${nuevo}".`);
+  }
+  const filas = await consulta(
+    `UPDATE pedidos SET estado = $3 WHERE numero = $1 AND estado = $2 RETURNING numero`, [numero, actual.estado, nuevo]);
+  if (!filas.length) throw new ErrorHttp(409, 'El pedido cambió mientras tanto. Recarga la lista.');
+  return obtenerPedido(numero);
 }

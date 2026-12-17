@@ -3,6 +3,7 @@ import './layout.js';
 import { crear, usd } from './util.js';
 import { llamarApi } from './api.js';
 import { vaciar } from './carrito.js';
+import { PAGADOS } from './estados.js';
 
 const id = new URLSearchParams(location.search).get('id');
 
@@ -10,7 +11,7 @@ async function mostrar() {
   const cargando = document.getElementById('done-loading');
   try {
     const p = await llamarApi('/api/pedido?id=' + encodeURIComponent(id || ''));
-    const pagado = p.estado === 'pagado';
+    const pagado = PAGADOS.includes(p.estado);
     document.getElementById('done-eyebrow').textContent = pagado ? '¡Pago recibido!' : 'Pago pendiente';
     document.getElementById('done-title').textContent = pagado ? 'Gracias por tu compra de prueba' : 'Aún no recibimos el pago';
     document.getElementById('done-text').textContent = pagado

@@ -6,6 +6,7 @@ import { preparar, responderError, urlServidor, urlRetorno } from './_lib/http.j
 import { calcularPedido, validarCliente } from './_lib/carrito.js';
 import { crearToken } from './_lib/firma.js';
 import { crearPedido, guardarReferencia } from './_lib/pedidos.js';
+import { limitar } from './_lib/limites.js';
 
 export default async function handler(req, res) {
   if (preparar(req, res, 'POST')) return;
@@ -15,6 +16,8 @@ export default async function handler(req, res) {
     const cliente = validarCliente(datos);
     const volver = urlRetorno(retorno, req);
     const proveedor = process.env.STRIPE_SECRET_KEY ? 'stripe' : 'simulado';
+
+    await limitar(req, 'pedidos', 6, 10 * 60); // máx. 6 pedidos cada 10 minutos por visitante
 
     // Primero se guarda el pedido (pendiente); el pago lo marcará como pagado.
     const numero = await crearPedido({ proveedor, cliente, ...pedido });

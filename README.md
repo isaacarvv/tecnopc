@@ -23,7 +23,9 @@ Los pedidos se guardan en una base de datos Postgres **local** (carpeta `.datos-
 
 ## Base de datos de pedidos
 
-Los pedidos se guardan en la tabla `pedidos` de Postgres (se crea sola la primera vez). Estado `pendiente` al crearse y `pagado` cuando se confirma el pago.
+Los pedidos se guardan en la tabla `pedidos` de Postgres (se crea sola la primera vez). Estado `pendiente` al crearse y `pagado` cuando se confirma el pago. Desde `/admin.html` se puede pasar a `enviado`, `entregado` o `cancelado` (las transiciones permitidas están en `js/estados.js`).
+
+**Límite de peticiones:** `api/_lib/limites.js` cuenta las peticiones por visitante (solo guarda un hash de la IP) en la tabla `limites`: 6 pedidos y 15 intentos de pago cada 10 minutos, y las claves de administrador erróneas se bloquean tras 8 intentos en 15 minutos.
 
 **En Vercel hace falta conectar una base de datos** (sin ella el pago responde 503):
 1. Vercel > tu proyecto > **Storage** > crear una base **Neon (Postgres)** y conectarla al proyecto. Es gratis y añade sola la variable `DATABASE_URL`.
@@ -58,5 +60,5 @@ Con la clave `sk_live_...` se cobraría de verdad: úsala solo cuando la tienda 
 ## Pendiente para una tienda real
 
 - Enviar correos de confirmación.
-- Cambiar el estado del pedido desde el panel (enviado, entregado) y descontar inventario.
-- Limitar peticiones por IP y revisar legalidad (términos, devoluciones, impuestos).
+- Descontar inventario al vender.
+- Revisar legalidad (términos, devoluciones, impuestos).
