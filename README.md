@@ -9,7 +9,7 @@ Tienda de computación: sitio estático (HTML, CSS y JavaScript sin framework) c
 | `*.html` | Páginas: inicio, tienda, ofertas, nosotros, contacto, producto, carrito, configurador, pago-simulado y gracias |
 | `data/` | Catálogo (`productos.json`) y componentes del configurador (`componentes.json`): **única fuente de datos**, la usan la web y el servidor |
 | `js/` | Módulos del navegador. `plantilla.js` monta cabecera, pie y carrito en todas las páginas |
-| `api/` | Backend (funciones serverless de Vercel) |
+| `api/` | Backend (funciones serverless de Vercel). `api/_lib/` guarda la lógica común: base de datos, pedidos, validación |
 | `dev-server.js` | Servidor local que sirve la web y ejecuta `api/` |
 
 ## Probar en local
@@ -19,12 +19,21 @@ npm install
 npm run dev        # http://localhost:3000
 ```
 
-Sin configurar nada, el pago usa una **pasarela simulada** (`/pago-simulado.html`): la tarjeta `4242 4242 4242 4242` paga y `4000 0000 0000 0002` se rechaza.
+Los pedidos se guardan en una base de datos Postgres **local** (carpeta `.datos-local/`, creada sola y fuera de git). Sin configurar nada, el pago usa una **pasarela simulada** (`/pago-simulado.html`): la tarjeta `4242 4242 4242 4242` paga y `4000 0000 0000 0002` se rechaza.
+
+## Base de datos de pedidos
+
+Los pedidos se guardan en la tabla `pedidos` de Postgres (se crea sola la primera vez). Estado `pendiente` al crearse y `pagado` cuando se confirma el pago.
+
+**En Vercel hace falta conectar una base de datos** (sin ella el pago responde 503):
+1. Vercel > tu proyecto > **Storage** > crear una base **Neon (Postgres)** y conectarla al proyecto. Es gratis y añade sola la variable `DATABASE_URL`.
+2. Define `ADMIN_TOKEN` (una clave larga y aleatoria) para usar el panel `/admin.html`, que lista los pedidos.
+3. Vuelve a desplegar.
 
 ## Cómo funciona el pago
 
 1. El carrito envía a `POST /api/pedidos` solo **qué productos y cuántas unidades** (nunca precios) y los datos de envío.
-2. El servidor recalcula el total con `data/*.json`, valida los datos y crea el pago.
+2. El servidor recalcula el total con `data/*.json`, valida los datos, **guarda el pedido (pendiente)** y crea el pago.
 3. El cliente paga en la pasarela y vuelve a `gracias.html`, que **consulta al servidor** (`GET /api/pedido`) el estado real del pedido.
 
 ## Activar Stripe (modo prueba)
@@ -42,10 +51,12 @@ Con la clave `sk_live_...` se cobraría de verdad: úsala solo cuando la tienda 
 |---|---|
 | `STRIPE_SECRET_KEY` | Activa Stripe. Sin ella se usa la pasarela simulada |
 | `STRIPE_WEBHOOK_SECRET` | Verifica los avisos de Stripe en `/api/stripe-webhook` |
+| `DATABASE_URL` | Base de datos Postgres (Neon). La añade Vercel al conectar Storage |
+| `ADMIN_TOKEN` | Clave del panel `/admin.html` (si no se define, el panel queda desactivado) |
 | `PEDIDOS_SECRET` | Firma los enlaces de la pasarela simulada (pon una cadena larga y aleatoria en producción) |
 
 ## Pendiente para una tienda real
 
-- Guardar los pedidos en una base de datos (hoy los pedidos pagados quedan en Stripe y en los registros de Vercel).
 - Enviar correos de confirmación.
+- Cambiar el estado del pedido desde el panel (enviado, entregado) y descontar inventario.
 - Limitar peticiones por IP y revisar legalidad (términos, devoluciones, impuestos).

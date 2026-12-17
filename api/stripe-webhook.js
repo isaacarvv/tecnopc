@@ -2,6 +2,7 @@
 // Configúralo en Stripe (Developers > Webhooks) con el evento checkout.session.completed
 // y guarda su "signing secret" en la variable STRIPE_WEBHOOK_SECRET.
 import Stripe from 'stripe';
+import { obtenerPedido, marcarPagado } from './_lib/pedidos.js';
 
 export const config = { api: { bodyParser: false } }; // la firma se calcula sobre el cuerpo SIN procesar
 
@@ -23,8 +24,14 @@ export default async function handler(req, res) {
   }
   if (evento.type === 'checkout.session.completed') {
     const s = evento.data.object;
-    // Aquí es donde, más adelante, guardarías el pedido en una base de datos o enviarías un correo.
-    console.log(JSON.stringify({ evento: 'pedido_pagado', numero: s.metadata?.numero, total: s.amount_total / 100, sesion: s.id }));
+    const pedido = s.metadata?.numero && await obtenerPedido(s.metadata.numero);
+    // Solo se marca como pagado si el pedido existe y el importe cobrado coincide con el guardado
+    if (pedido && s.payment_status === 'paid' && s.amount_total === pedido.total * 100) {
+      await marcarPagado(pedido.numero);
+      console.log(JSON.stringify({ evento: 'pedido_pagado', numero: pedido.numero, total: pedido.total }));
+    } else {
+      console.warn(JSON.stringify({ evento: 'pago_no_coincide', sesion: s.id, numero: s.metadata?.numero }));
+    }
   }
   return res.status(200).json({ recibido: true });
 }

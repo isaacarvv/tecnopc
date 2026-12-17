@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pedidos | Panel TecnoPC</title>
+  <meta name="description" content="Panel de pedidos de TecnoPC.">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://tecnopc.vercel.app/admin.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0b0f19">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TecnoPC">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Estado de tu pedido | TecnoPC">
+  <meta property="og:description" content="Estado de tu pedido en TecnoPC.">
+  <meta property="og:url" content="https://tecnopc.vercel.app/admin.html">
+  <meta property="og:image" content="https://tecnopc.vercel.app/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- La tipografía se carga sin bloquear el primer pintado -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap"></noscript>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-sin-cajon>
+
+  <header class="header" id="site-header"></header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="section__head">
+          <span class="eyebrow">Solo para el dueño de la tienda</span>
+          <h1 class="section__title">Pedidos</h1>
+        </div>
+
+        <form class="form admin-login" id="admin-form">
+          <label>Clave de administrador
+            <input type="password" id="admin-key" autocomplete="current-password" required>
+          </label>
+          <button type="submit" class="btn">Ver pedidos</button>
+        </form>
+        <p class="form__msg error" id="admin-msg" role="alert"></p>
+
+        <div id="admin-out" hidden>
+          <p class="results" id="admin-count" role="status"></p>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>Pedido</th><th>Fecha</th><th>Estado</th><th>Cliente</th><th>Envío a</th><th>Productos</th><th>Total</th></tr></thead>
+              <tbody id="admin-rows"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer on-dark" id="site-footer"></footer>
+
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

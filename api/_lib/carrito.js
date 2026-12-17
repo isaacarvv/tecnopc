@@ -59,4 +59,3 @@ export function validarCliente(c) {
   return cliente;
 }
 
-export const numeroDePedido = () => 'TP-' + String(Math.floor(100000 + Math.random() * 900000));

@@ -10,7 +10,7 @@ export function preparar(req, res, metodo) {
   if (origen && permitido(origen)) {
     res.setHeader('Access-Control-Allow-Origin', origen);
     res.setHeader('Vary', 'Origin');
-    res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
     res.setHeader('Access-Control-Allow-Methods', metodo + ', OPTIONS');
   }
   res.setHeader('Cache-Control', 'no-store');
