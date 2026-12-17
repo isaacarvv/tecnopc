@@ -1,0 +1,12 @@
+{
+  "name": "tecnopc",
+  "private": true,
+  "type": "module",
+  "description": "Tienda TecnoPC: sitio estático + funciones serverless (carpeta api/) para pedidos y pagos.",
+  "scripts": {
+    "dev": "node dev-server.js"
+  },
+  "dependencies": {
+    "stripe": "^23.3.0"
+  }
+}

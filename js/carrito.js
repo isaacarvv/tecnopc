@@ -2,10 +2,10 @@
 // Lo comparten todas las páginas, así el carrito se conserva al navegar.
 import { crear, usd } from './util.js';
 import { cargarProductos, rutaImagen } from './catalogo.js';
+import { ENVIO_GRATIS_DESDE, COSTO_ENVIO, calcularEnvio } from './envio.js';
 
 const CLAVE = 'carrito';
-export const ENVIO_GRATIS_DESDE = 100; // coincide con la barra de ofertas
-export const COSTO_ENVIO = 9;
+export { ENVIO_GRATIS_DESDE, COSTO_ENVIO };
 
 // Cada artículo: { id, nombre, precio, imagen, cantidad }
 function leer() {
@@ -49,7 +49,7 @@ export function vaciar() { items = []; guardar(); }
 export function totales() {
   const unidades = items.reduce((s, i) => s + i.cantidad, 0);
   const subtotal = items.reduce((s, i) => s + i.precio * i.cantidad, 0);
-  const envio = subtotal === 0 || subtotal >= ENVIO_GRATIS_DESDE ? 0 : COSTO_ENVIO;
+  const envio = calcularEnvio(subtotal);
   return { unidades, subtotal, envio, total: subtotal + envio };
 }
 

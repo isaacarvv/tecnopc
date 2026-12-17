@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pago de prueba | TecnoPC</title>
+  <meta name="description" content="Pasarela de pago simulada de TecnoPC. Solo para pruebas.">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://tecnopc.vercel.app/pago-simulado.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0b0f19">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TecnoPC">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Pago de prueba | TecnoPC">
+  <meta property="og:description" content="Pasarela de pago simulada de TecnoPC. Solo para pruebas.">
+  <meta property="og:url" content="https://tecnopc.vercel.app/pago-simulado.html">
+  <meta property="og:image" content="https://tecnopc.vercel.app/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- La tipografía se carga sin bloquear el primer pintado -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap"></noscript>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-sin-cajon>
+
+  <header class="header" id="site-header"></header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="section__head">
+          <span class="eyebrow">Pasarela simulada</span>
+          <h1 class="section__title">Pago de prueba</h1>
+          <p>Esto es una simulación para probar la tienda. <strong>No escribas una tarjeta real</strong>: solo se aceptan las tarjetas de prueba.</p>
+        </div>
+
+        <div class="cart-page" id="pay-page" hidden>
+          <form class="form" id="pay-form" novalidate>
+            <label>Número de tarjeta
+              <input type="text" id="card" name="tarjeta" inputmode="numeric" autocomplete="off" placeholder="4242 4242 4242 4242" maxlength="23" required>
+            </label>
+            <div class="test-cards">
+              <button type="button" class="btn btn--ghost btn--small" data-card="4242 4242 4242 4242">Usar tarjeta que paga</button>
+              <button type="button" class="btn btn--ghost btn--small" data-card="4000 0000 0000 0002">Usar tarjeta rechazada</button>
+            </div>
+            <button type="submit" class="btn" id="pay-btn">Pagar</button>
+            <p class="form__msg" id="pay-msg" role="status"></p>
+          </form>
+
+          <aside class="summary card" aria-label="Resumen del pedido">
+            <h2>Tu pedido <span id="pay-num"></span></h2>
+            <ul class="sum-list" id="pay-list"></ul>
+            <dl class="summary__rows">
+              <div><dt>Envío</dt><dd id="pay-ship"></dd></div>
+              <div class="summary__total"><dt>Total</dt><dd id="pay-total"></dd></div>
+            </dl>
+          </aside>
+        </div>
+        <p class="form__msg error" id="pay-error" role="alert"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer on-dark" id="site-footer"></footer>
+
+  <script type="module" src="js/pago-simulado.js"></script>
+</body>
+</html>

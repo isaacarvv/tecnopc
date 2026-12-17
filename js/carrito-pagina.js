@@ -1,13 +1,13 @@
-// Página del carrito: lista editable, resumen con envío y un pedido de demostración.
+// Página del carrito: lista editable, resumen con envío y pago a través del backend (api/pedidos).
 import './layout.js';
 import { crear, usd } from './util.js';
-import { obtener, cambiarCantidad, quitar, vaciar, totales, alCambiar, ENVIO_GRATIS_DESDE } from './carrito.js';
+import { obtener, cambiarCantidad, quitar, totales, alCambiar, ENVIO_GRATIS_DESDE } from './carrito.js';
 import { urlProducto } from './catalogo.js';
+import { llamarApi } from './api.js';
 
 const lista = document.getElementById('cp-items');
 const vacio = document.getElementById('cp-empty');
 const resumen = document.getElementById('cp-summary');
-const pagina = document.getElementById('cart-page');
 
 function fila(item) {
   const li = crear('li', 'cp-item');
@@ -57,10 +57,17 @@ function dibujar() {
 alCambiar(dibujar);
 dibujar();
 
-// ---------- Confirmar pedido (demostración: no se envía ni se guarda ningún dato) ----------
+// ---------- Pagar: el servidor recalcula el total y nos devuelve la dirección de la pasarela ----------
 const form = document.getElementById('checkout-form');
 const mensaje = document.getElementById('checkout-msg');
-form.addEventListener('submit', evento => {
+const boton = form.querySelector('button[type=submit]');
+
+if (new URLSearchParams(location.search).has('cancelado')) {
+  mensaje.textContent = 'Cancelaste el pago. Tu carrito sigue aquí por si quieres intentarlo de nuevo.';
+  mensaje.className = 'form__msg';
+}
+
+form.addEventListener('submit', async evento => {
   evento.preventDefault();
   let valido = true;
   form.querySelectorAll('input').forEach(campo => {
@@ -69,16 +76,28 @@ form.addEventListener('submit', evento => {
     campo.setAttribute('aria-invalid', mal);
     if (mal) valido = false;
   });
-  mensaje.textContent = valido ? '' : 'Revisa los campos marcados en rojo.';
   mensaje.className = 'form__msg error';
-  if (!valido) return;
+  if (!valido) { mensaje.textContent = 'Revisa los campos marcados en rojo.'; return; }
 
-  const { total } = totales();
-  const numero = 'TP-' + Math.floor(100000 + Math.random() * 900000);
-  document.getElementById('order-text').textContent = 'Número de pedido ' + numero + ' por un total de ' + usd(total) + '.';
-  vaciar();
-  form.reset();
-  pagina.hidden = true;
-  document.getElementById('order-done').hidden = false;
-  document.querySelector('.section__title').scrollIntoView({ behavior: 'smooth' });
+  boton.disabled = true;
+  boton.textContent = 'Preparando el pago…';
+  mensaje.textContent = '';
+  try {
+    const datos = Object.fromEntries(new FormData(form));
+    // Solo se envía QUÉ y CUÁNTO: los precios los calcula el servidor
+    const { url } = await llamarApi('/api/pedidos', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        items: obtener().map(({ id, cantidad }) => ({ id, cantidad })),
+        cliente: datos,
+        retorno: new URL('.', location.href).href
+      })
+    });
+    location.href = url;
+  } catch (error) {
+    mensaje.textContent = error.message;
+    boton.disabled = false;
+    boton.textContent = 'Ir a pagar';
+  }
 });
