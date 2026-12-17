@@ -941,3 +941,4 @@ a.cp-item__name:hover { color: var(--accent); }
 /* Mientras la cabecera/pie se montan con JavaScript, se reserva su espacio para que nada salte */
 .header:empty { min-height: 99px; }
 .footer:empty { min-height: 320px; }
+.cart-btn__icon { display: block; flex: none; }

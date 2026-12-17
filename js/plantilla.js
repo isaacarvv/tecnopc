@@ -25,7 +25,7 @@ const cabecera = actual => `
     </nav>
     <div class="header__actions">
       <button class="cart-btn" id="cart-open">
-        <span aria-hidden="true">🛒</span><span class="sr-only">Carrito:</span>
+        <svg class="cart-btn__icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2.2l2.1 10.2a1.5 1.5 0 0 0 1.5 1.2h8.1a1.5 1.5 0 0 0 1.5-1.1L20 8H6.2"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg><span class="sr-only">Carrito:</span>
         <span class="cart-btn__count" id="cart-count">0</span>
       </button>
       <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
