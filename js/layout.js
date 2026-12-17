@@ -1,4 +1,6 @@
 // Comportamiento común a todas las páginas: header, menú móvil, "volver arriba", año del footer.
+// Lo primero es montar la cabecera, el pie y el carrito (plantilla.js), porque el resto los usa.
+import './plantilla.js';
 import { iniciarReveal } from './reveal.js';
 import { initCarrito } from './carrito.js';
 

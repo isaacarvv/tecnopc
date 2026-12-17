@@ -937,3 +937,7 @@ a.cp-item__name:hover { color: var(--accent); }
 .faq details p { margin: 0; padding: 0 1.3rem 1.2rem; }
 .faq summary:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; border-radius: var(--radius-sm); }
 .group-card .category__link { display: inline-flex; align-items: center; min-height: 44px; position: relative; z-index: 1; }
+
+/* Mientras la cabecera/pie se montan con JavaScript, se reserva su espacio para que nada salte */
+.header:empty { min-height: 99px; }
+.footer:empty { min-height: 320px; }
