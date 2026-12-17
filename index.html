@@ -8,16 +8,13 @@
   <link rel="canonical" href="https://tecnopc.vercel.app/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <meta name="theme-color" content="#0b0f19">
-  <!-- Al compartir el enlace (WhatsApp, redes, etc.) -->
   <meta property="og:type" content="website">
-  <meta property="og:locale" content="es_ES">
   <meta property="og:site_name" content="TecnoPC">
+  <meta property="og:locale" content="es_ES">
   <meta property="og:title" content="TecnoPC | Laptops, PCs, componentes y periféricos con garantía">
   <meta property="og:description" content="Laptops, PCs, procesadores, tarjetas gráficas, memoria, SSD y monitores con 2 años de garantía, envío en 24–48 h y asesoría personalizada. Arma tu PC a medida en TecnoPC.">
   <meta property="og:url" content="https://tecnopc.vercel.app/">
   <meta property="og:image" content="https://tecnopc.vercel.app/img/og.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"OnlineStore","name":"TecnoPC","url":"https://tecnopc.vercel.app/","description":"Laptops, PCs, procesadores, tarjetas gráficas, memoria, SSD y monitores con 2 años de garantía, envío en 24–48 h y asesoría personalizada. Arma tu PC a medida en TecnoPC.","image":"https://tecnopc.vercel.app/img/og.jpg","logo":"https://tecnopc.vercel.app/favicon.svg"}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -29,19 +26,18 @@
 </head>
 <body>
 
-  <!-- ENCABEZADO -->
   <header class="header">
     <!-- Barra de ofertas: está dentro del header, así queda fija junto a él -->
     <div class="promo"><strong>Envío gratis</strong> en compras mayores a $100<span class="promo__extra"> · Garantía de 2 años</span></div>
     <div class="container header__inner">
-      <a href="#inicio" class="logo">Tecno<span>PC</span></a>
-      <nav class="nav" id="menu">
-        <a href="#categorias">Categorías</a>
-        <a href="#oferta">Ofertas</a>
-        <a href="#productos">Productos</a>
-        <a href="#beneficios">Por qué elegirnos</a>
+      <a href="index.html" class="logo">Tecno<span>PC</span></a>
+      <nav class="nav" id="menu" aria-label="Principal">
+        <a href="index.html" aria-current="page">Inicio</a>
+        <a href="tienda.html">Tienda</a>
+        <a href="ofertas.html">Ofertas</a>
         <a href="configurador.html">Arma tu PC</a>
-        <a href="#contacto" class="btn btn--small">Contacto</a>
+        <a href="nosotros.html">Nosotros</a>
+        <a href="contacto.html" class="btn btn--small">Contacto</a>
       </nav>
       <div class="header__actions">
         <button class="cart-btn" id="cart-open">
@@ -62,8 +58,8 @@
           <h1>Tecnología que impulsa <em>tu mejor rendimiento.</em></h1>
           <p>Laptops, PCs gamer, componentes y accesorios con garantía real y asesoría para que compres lo que de verdad necesitas.</p>
           <div class="hero__actions">
-            <a href="#productos" class="btn">Ver productos</a>
-            <a href="#contacto" class="btn btn--ghost">Pedir asesoría</a>
+            <a href="tienda.html" class="btn">Ver la tienda</a>
+            <a href="contacto.html" class="btn btn--ghost">Pedir asesoría</a>
           </div>
           <div class="stats">
             <div><strong>2 años</strong><span>Garantía</span></div>
@@ -83,68 +79,40 @@
           <span class="eyebrow">Catálogo</span>
           <h2 class="section__title">Explora por categoría</h2>
         </div>
-        <h3 class="group-title">Equipos</h3>
-        <div class="grid grid--4 category-grid">
-            <a href="#productos" class="card category" data-filter-link="laptops">
-              <span class="eyebrow">01</span>
-              <h3>Laptops</h3>
-              <p>Ultrabooks, equipos de trabajo y portátiles para estudiar.</p>
-              <span class="category__link">Ver modelos →</span>
-            </a>
-            <a href="#productos" class="card category" data-filter-link="pcs">
-              <span class="eyebrow">02</span>
-              <h3>PCs de escritorio</h3>
-              <p>Equipos armados y a medida para oficina, juegos o creación.</p>
-              <span class="category__link">Ver equipos →</span>
-            </a>
-        </div>
-        <h3 class="group-title">Componentes</h3>
-        <div class="grid grid--4 category-grid">
-            <a href="#productos" class="card category" data-filter-link="procesadores">
-              <span class="eyebrow">03</span>
-              <h3>Procesadores</h3>
-              <p>AMD Ryzen e Intel Core para cada presupuesto.</p>
-              <span class="category__link">Ver procesadores →</span>
-            </a>
-            <a href="#productos" class="card category" data-filter-link="graficas">
-              <span class="eyebrow">04</span>
-              <h3>Tarjetas gráficas</h3>
-              <p>RTX y Radeon para jugar y crear en alta resolución.</p>
-              <span class="category__link">Ver gráficas →</span>
-            </a>
-            <a href="#productos" class="card category" data-filter-link="memoria">
-              <span class="eyebrow">05</span>
-              <h3>Memoria RAM</h3>
-              <p>Kits DDR4 y DDR5 de 16 a 64 GB.</p>
-              <span class="category__link">Ver memorias →</span>
-            </a>
-            <a href="#productos" class="card category" data-filter-link="m2">
-              <span class="eyebrow">06</span>
-              <h3>SSD M.2 NVMe</h3>
-              <p>Almacenamiento ultrarrápido de 512 GB a 4 TB.</p>
-              <span class="category__link">Ver M.2 →</span>
-            </a>
-            <a href="#productos" class="card category" data-filter-link="ssd">
-              <span class="eyebrow">07</span>
-              <h3>SSD y discos</h3>
-              <p>SSD SATA y discos duros de gran capacidad.</p>
-              <span class="category__link">Ver discos →</span>
-            </a>
-        </div>
-        <h3 class="group-title">Monitores y periféricos</h3>
-        <div class="grid grid--4 category-grid">
-            <a href="#productos" class="card category" data-filter-link="monitores">
-              <span class="eyebrow">08</span>
-              <h3>Monitores</h3>
-              <p>Paneles OLED y de alta tasa de refresco.</p>
-              <span class="category__link">Ver monitores →</span>
-            </a>
-            <a href="#productos" class="card category" data-filter-link="perifericos">
-              <span class="eyebrow">09</span>
-              <h3>Periféricos</h3>
-              <p>Teclados, ratones y auriculares para tu setup.</p>
-              <span class="category__link">Ver periféricos →</span>
-            </a>
+        <div class="grid grid--3">
+          <article class="card group-card">
+            <span class="eyebrow">01</span>
+            <h3><a href="tienda.html?grupo=equipos">Equipos</a></h3>
+            <p>Laptops y PCs de escritorio listos para usar.</p>
+            <ul class="group-card__links">
+              <li><a href="tienda.html?categoria=laptops">Laptops</a></li>
+              <li><a href="tienda.html?categoria=pcs">PCs de escritorio</a></li>
+            </ul>
+            <a class="category__link" href="tienda.html?grupo=equipos">Ver todo →</a>
+          </article>
+          <article class="card group-card">
+            <span class="eyebrow">02</span>
+            <h3><a href="tienda.html?grupo=componentes">Componentes</a></h3>
+            <p>Todo para armar o mejorar tu PC.</p>
+            <ul class="group-card__links">
+              <li><a href="tienda.html?categoria=procesadores">Procesadores</a></li>
+              <li><a href="tienda.html?categoria=graficas">Tarjetas gráficas</a></li>
+              <li><a href="tienda.html?categoria=memoria">Memoria RAM</a></li>
+              <li><a href="tienda.html?categoria=m2">SSD M.2 NVMe</a></li>
+              <li><a href="tienda.html?categoria=ssd">SSD y discos</a></li>
+            </ul>
+            <a class="category__link" href="tienda.html?grupo=componentes">Ver todo →</a>
+          </article>
+          <article class="card group-card">
+            <span class="eyebrow">03</span>
+            <h3><a href="tienda.html?grupo=perifericos">Monitores y periféricos</a></h3>
+            <p>Para completar tu setup.</p>
+            <ul class="group-card__links">
+              <li><a href="tienda.html?categoria=monitores">Monitores</a></li>
+              <li><a href="tienda.html?categoria=perifericos">Teclados, ratones y audio</a></li>
+            </ul>
+            <a class="category__link" href="tienda.html?grupo=perifericos">Ver todo →</a>
+          </article>
         </div>
       </div>
     </section>
@@ -168,49 +136,21 @@
               <div><strong id="cd-m">00</strong><span>Min</span></div>
               <div><strong id="cd-s">00</strong><span>Seg</span></div>
             </div>
-            <button class="btn add-to-cart" type="button">Añadir al carrito</button>
+            <div class="deal__actions"><button class="btn add-to-cart" type="button">Añadir al carrito</button><a class="btn btn--ghost" href="ofertas.html">Ver todas las ofertas</a></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- PRODUCTOS -->
+    <!-- DESTACADOS -->
     <section class="section" id="productos">
       <div class="container">
         <div class="section__head">
-          <span class="eyebrow">Equipos y componentes</span>
+          <span class="eyebrow">Selección de la tienda</span>
           <h2 class="section__title">Productos destacados</h2>
         </div>
-        <div class="toolbar">
-          <div class="filters" id="group-filters" role="group" aria-label="Filtrar por grupo">
-            <button class="filter is-active" data-group="all" aria-pressed="true">Todos</button>
-            <button class="filter" data-group="equipos" aria-pressed="false">Equipos</button>
-            <button class="filter" data-group="componentes" aria-pressed="false">Componentes</button>
-            <button class="filter" data-group="perifericos" aria-pressed="false">Monitores y periféricos</button>
-          </div>
-          <div class="toolbar__tools">
-            <label class="field field--search">
-              <span class="sr-only">Buscar productos</span>
-              <input type="search" id="search" placeholder="Buscar productos…" autocomplete="off">
-            </label>
-            <label class="field field--select">
-              <span class="sr-only">Ordenar por</span>
-              <select id="sort">
-                <option value="destacados">Destacados</option>
-                <option value="precio-asc">Precio: menor a mayor</option>
-                <option value="precio-desc">Precio: mayor a menor</option>
-                <option value="nombre">Nombre A–Z</option>
-              </select>
-            </label>
-          </div>
-        </div>
-        <div class="subfilters" id="cat-filters" role="group" aria-label="Filtrar por categoría" hidden></div>
-        <p class="results" id="results" role="status"></p>
-        <div class="grid grid--4" id="product-grid"></div>
-        <div class="empty" id="no-results" hidden>
-          <p>No encontramos productos con esos criterios.</p>
-          <button type="button" class="btn btn--ghost" id="reset-filters">Limpiar filtros</button>
-        </div>
+        <div class="grid grid--4" id="home-grid"></div>
+        <p class="more"><a class="btn btn--ghost" href="tienda.html">Ver los <span id="total-productos">29</span> productos</a></p>
       </div>
     </section>
 
@@ -246,64 +186,21 @@
           <div class="benefit"><span class="benefit__num">02</span><h3>Envío rápido</h3><p>Entrega en 24-48 h en las principales ciudades.</p></div>
           <div class="benefit"><span class="benefit__num">03</span><h3>Asesoría experta</h3><p>Te ayudamos a elegir según tu presupuesto y uso.</p></div>
         </div>
+        <p class="more"><a class="btn btn--ghost" href="nosotros.html">Conoce más</a></p>
       </div>
     </section>
 
-    <!-- TESTIMONIOS -->
-    <section class="section section--alt" id="testimonios">
+    <!-- AYUDA -->
+    <section class="section section--alt">
       <div class="container">
-        <div class="section__head">
-          <span class="eyebrow">Opiniones</span>
-          <h2 class="section__title">Lo que dicen nuestros clientes</h2>
-        </div>
-        <div class="grid grid--3">
-          <blockquote class="card quote">
-            <span class="quote__stars" aria-label="5 estrellas">★★★★★</span>
-            <p>“Me ayudaron a armar mi PC dentro de mi presupuesto. Llegó perfecta.”</p>
-            <footer>Carlos M.</footer>
-          </blockquote>
-          <blockquote class="card quote">
-            <span class="quote__stars" aria-label="5 estrellas">★★★★★</span>
-            <p>“Excelente soporte, resolvieron mi problema el mismo día.”</p>
-            <footer>Laura P.</footer>
-          </blockquote>
-          <blockquote class="card quote">
-            <span class="quote__stars" aria-label="5 estrellas">★★★★★</span>
-            <p>“Precios justos y envío rapidísimo. Totalmente recomendados.”</p>
-            <footer>Andrés R.</footer>
-          </blockquote>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACTO -->
-    <section class="section" id="contacto">
-      <div class="container contact">
-        <div>
-          <div class="section__head">
-            <span class="eyebrow">Contacto</span>
+        <div class="cta-band cta-band--simple on-dark">
+          <div>
+            <span class="eyebrow">Asesoría sin compromiso</span>
             <h2 class="section__title">¿Necesitas ayuda para elegir?</h2>
+            <p>Cuéntanos qué buscas y te recomendamos la mejor opción para tu presupuesto.</p>
           </div>
-          <p>Cuéntanos qué buscas y te recomendamos la mejor opción sin compromiso.</p>
-          <ul class="contact__list">
-            <li><span>Dirección</span>Av. Principal 123, Tu Ciudad</li>
-            <li><span>Teléfono</span>+00 123 456 789</li>
-            <li><span>Correo</span>ventas@tecnopc.example</li>
-          </ul>
+          <a href="contacto.html" class="btn">Escríbenos</a>
         </div>
-        <form class="form" id="contact-form" novalidate>
-          <label>Nombre
-            <input type="text" name="nombre" autocomplete="name" required>
-          </label>
-          <label>Correo
-            <input type="email" name="correo" autocomplete="email" required>
-          </label>
-          <label>Mensaje
-            <textarea name="mensaje" rows="4" required></textarea>
-          </label>
-          <button type="submit" class="btn">Enviar mensaje</button>
-          <p class="form__msg" id="form-msg" role="status"></p>
-        </form>
       </div>
     </section>
   </main>
@@ -312,23 +209,24 @@
     <div class="container">
       <div class="footer__grid">
         <div>
-          <a href="#inicio" class="logo">Tecno<span>PC</span></a>
+          <a href="index.html" class="logo">Tecno<span>PC</span></a>
           <p class="footer__about">Equipos, componentes y accesorios con garantía y asesoría real.</p>
         </div>
         <div>
           <h3>Tienda</h3>
           <ul>
-            <li><a href="#categorias">Categorías</a></li>
-            <li><a href="#productos">Productos</a></li>
+            <li><a href="tienda.html">Todos los productos</a></li>
+            <li><a href="ofertas.html">Ofertas</a></li>
             <li><a href="configurador.html">Arma tu PC</a></li>
+            <li><a href="carrito.html">Carrito</a></li>
           </ul>
         </div>
         <div>
           <h3>Ayuda</h3>
           <ul>
-            <li><a href="#beneficios">Garantía y envíos</a></li>
-            <li><a href="#testimonios">Opiniones</a></li>
-            <li><a href="#contacto">Contacto</a></li>
+            <li><a href="nosotros.html">Por qué elegirnos</a></li>
+            <li><a href="nosotros.html#preguntas">Garantía y envíos</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
           </ul>
         </div>
       </div>
@@ -339,7 +237,6 @@
     </div>
   </footer>
 
-  <!-- CARRITO LATERAL -->
   <div class="overlay" id="overlay"></div>
   <aside class="cart" id="cart" aria-label="Carrito de compras">
     <div class="cart__header">
@@ -356,6 +253,6 @@
 
   <button class="to-top" id="to-top" aria-label="Volver arriba">↑</button>
 
-  <script type="module" src="js/tienda.js"></script>
+  <script type="module" src="js/inicio.js"></script>
 </body>
 </html>

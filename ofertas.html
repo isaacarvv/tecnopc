@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ofertas en tecnología | TecnoPC</title>
+  <meta name="description" content="Ofertas de TecnoPC: la oferta del día y todos los productos rebajados en laptops, componentes y periféricos.">
+  <link rel="canonical" href="https://tecnopc.vercel.app/ofertas.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0b0f19">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TecnoPC">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Ofertas en tecnología | TecnoPC">
+  <meta property="og:description" content="Ofertas de TecnoPC: la oferta del día y todos los productos rebajados en laptops, componentes y periféricos.">
+  <meta property="og:url" content="https://tecnopc.vercel.app/ofertas.html">
+  <meta property="og:image" content="https://tecnopc.vercel.app/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- La tipografía se carga sin bloquear el primer pintado -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap"></noscript>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header class="header">
+    <!-- Barra de ofertas: está dentro del header, así queda fija junto a él -->
+    <div class="promo"><strong>Envío gratis</strong> en compras mayores a $100<span class="promo__extra"> · Garantía de 2 años</span></div>
+    <div class="container header__inner">
+      <a href="index.html" class="logo">Tecno<span>PC</span></a>
+      <nav class="nav" id="menu" aria-label="Principal">
+        <a href="index.html">Inicio</a>
+        <a href="tienda.html">Tienda</a>
+        <a href="ofertas.html" aria-current="page">Ofertas</a>
+        <a href="configurador.html">Arma tu PC</a>
+        <a href="nosotros.html">Nosotros</a>
+        <a href="contacto.html" class="btn btn--small">Contacto</a>
+      </nav>
+      <div class="header__actions">
+        <button class="cart-btn" id="cart-open">
+          <span aria-hidden="true">🛒</span><span class="sr-only">Carrito:</span>
+          <span class="cart-btn__count" id="cart-count">0</span>
+        </button>
+        <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Ruta"><a href="index.html">Inicio</a> / <span>Ofertas</span></nav>
+        <span class="eyebrow">Precios rebajados</span>
+        <h1>Ofertas</h1>
+        <p>La oferta del día y todos los productos con precio rebajado.</p>
+      </div>
+    </section>
+
+    <!-- OFERTA DEL DÍA -->
+    <section class="section section--alt" id="oferta">
+      <div class="container">
+        <div class="deal on-dark" id="deal" hidden>
+          <div class="deal__visual" aria-hidden="true"><img id="deal-img" src="img/products/ssd-1tb.svg" alt="" width="240" height="180"></div>
+          <div class="deal__body">
+            <span class="chip chip--sale">Oferta del día</span>
+            <h2 class="section__title" id="deal-title"></h2>
+            <p id="deal-text"></p>
+            <div class="deal__price">
+              <span class="price" id="deal-price"></span>
+              <s class="price-was" id="deal-was"></s>
+              <span class="chip chip--sale" id="deal-off"></span>
+            </div>
+            <div class="countdown" role="timer" aria-label="Tiempo restante de la oferta">
+              <div><strong id="cd-h">00</strong><span>Horas</span></div>
+              <div><strong id="cd-m">00</strong><span>Min</span></div>
+              <div><strong id="cd-s">00</strong><span>Seg</span></div>
+            </div>
+            <div class="deal__actions"><button class="btn add-to-cart" type="button">Añadir al carrito</button><a class="btn btn--ghost" href="ofertas.html">Ver todas las ofertas</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="productos">
+      <div class="container">
+        <div class="section__head">
+          <span class="eyebrow">Más rebajas</span>
+          <h2 class="section__title">Todos los productos en oferta</h2>
+        </div>
+        <p class="results" id="results" role="status"></p>
+        <div class="grid grid--4" id="offers-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer on-dark">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <a href="index.html" class="logo">Tecno<span>PC</span></a>
+          <p class="footer__about">Equipos, componentes y accesorios con garantía y asesoría real.</p>
+        </div>
+        <div>
+          <h3>Tienda</h3>
+          <ul>
+            <li><a href="tienda.html">Todos los productos</a></li>
+            <li><a href="ofertas.html">Ofertas</a></li>
+            <li><a href="configurador.html">Arma tu PC</a></li>
+            <li><a href="carrito.html">Carrito</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Ayuda</h3>
+          <ul>
+            <li><a href="nosotros.html">Por qué elegirnos</a></li>
+            <li><a href="nosotros.html#preguntas">Garantía y envíos</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© <span id="year"></span> TecnoPC. Todos los derechos reservados.</span>
+        <span>Hecho con HTML, CSS y JavaScript</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart" id="cart" aria-label="Carrito de compras">
+    <div class="cart__header">
+      <h2>Tu carrito</h2>
+      <button class="cart__close" id="cart-close" aria-label="Cerrar carrito">✕</button>
+    </div>
+    <ul class="cart__items" id="cart-items"></ul>
+    <p class="cart__empty" id="cart-empty">Tu carrito está vacío.</p>
+    <div class="cart__footer">
+      <div class="cart__total"><span>Total</span><strong id="cart-total">$0</strong></div>
+      <a class="btn" id="cart-checkout" href="carrito.html" hidden>Ver carrito y finalizar</a>
+    </div>
+  </aside>
+
+  <button class="to-top" id="to-top" aria-label="Volver arriba">↑</button>
+
+  <script type="module" src="js/ofertas.js"></script>
+</body>
+</html>

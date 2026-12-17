@@ -881,3 +881,59 @@ a.cp-item__name:hover { color: var(--accent); }
   .category h3 { font-size: 1rem; overflow-wrap: anywhere; }
   .category .category__link { font-size: .8rem; }
 }
+
+/* ===== Páginas internas ===== */
+.nav a[aria-current="page"]:not(.btn) { color: var(--header-accent); }
+.nav .btn[aria-current="page"] { background: var(--accent-btn-hover); }
+.page-head {
+  padding: 3rem 0 2.5rem;
+  background: radial-gradient(60% 140% at 100% 0%, rgba(243, 185, 135, .12), transparent 70%), var(--bg-alt);
+  border-bottom: 1px solid var(--border);
+}
+.page-head h1 { margin: .3rem 0 .8rem; font-size: clamp(2rem, 4vw, 3rem); }
+.page-head p { margin: 0; max-width: 60ch; }
+.page-head .breadcrumb { margin-bottom: 1.2rem; }
+.breadcrumb a:hover { color: var(--accent); }
+.more { margin: 2.5rem 0 0; text-align: center; }
+
+/* Tarjetas de grupo (portada) */
+.group-card { display: flex; flex-direction: column; gap: .5rem; padding: 1.8rem; }
+.group-card h3 { margin: 0; font-size: 1.4rem; }
+.group-card h3 a { text-decoration: none; }
+.group-card h3 a::after { content: ""; position: absolute; inset: 0; }
+.group-card { position: relative; }
+.group-card p { margin: 0; }
+.group-card .eyebrow { color: var(--muted); }
+.group-card__links { list-style: none; margin: .6rem 0 1rem; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; flex: 1; align-content: flex-start; }
+.group-card__links a {
+  position: relative; z-index: 1; display: inline-block; padding: .4em .9em; font-size: .82rem;
+  border: 1px solid var(--border-strong); border-radius: 999px; color: var(--text); text-decoration: none;
+  transition: border-color .2s, color .2s;
+}
+.group-card__links a:hover { border-color: var(--accent); color: var(--accent); }
+.group-card:hover { border-color: var(--accent); }
+.group-card .category__link { margin-top: auto; }
+
+.cta-band--simple { grid-template-columns: 1fr auto; align-items: center; }
+.cta-band--simple p { margin-bottom: 0; }
+.deal__actions { display: flex; flex-wrap: wrap; gap: .7rem; }
+@media (max-width: 1000px) { .cta-band--simple { grid-template-columns: 1fr; justify-items: start; } }
+
+/* Cómo comprar */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1.5rem; counter-reset: paso; }
+.steps li { padding-top: 1.2rem; border-top: 1px solid var(--border-strong); }
+.steps span { display: inline-grid; place-items: center; width: 2rem; height: 2rem; margin-bottom: .8rem; border-radius: 50%; background: var(--accent-btn); color: var(--on-accent); font-weight: 700; font-size: .9rem; }
+.steps h3 { margin: 0 0 .4rem; font-size: 1.1rem; }
+.steps p { margin: 0; }
+.steps a, .contact a:not(.btn) { color: var(--accent); }
+
+/* Preguntas frecuentes */
+.faq { display: grid; gap: .8rem; max-width: 780px; }
+.faq details { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.faq summary { padding: 1.1rem 1.3rem; min-height: 44px; font-weight: 600; color: var(--heading); cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 1rem; align-items: center; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font-size: 1.3rem; color: var(--accent); transition: transform .2s; }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { margin: 0; padding: 0 1.3rem 1.2rem; }
+.faq summary:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; border-radius: var(--radius-sm); }
+.group-card .category__link { display: inline-flex; align-items: center; min-height: 44px; position: relative; z-index: 1; }

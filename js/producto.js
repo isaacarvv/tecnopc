@@ -29,7 +29,7 @@ function noEncontrado() {
   meta('robots', 'noindex'); // que Google no indexe páginas de error
   const vacio = crear('div', 'container not-found');
   const volver = crear('a', 'btn', 'Volver a la tienda');
-  volver.href = 'index.html#productos';
+  volver.href = 'tienda.html';
   vacio.append(crear('h1', '', 'Producto no encontrado'), crear('p', '', 'Es posible que el enlace sea incorrecto o que el producto ya no esté disponible.'), volver);
   contenedor.replaceChildren(vacio);
 }
@@ -74,7 +74,7 @@ function dibujar(p, todos) {
   const boton = crear('button', 'btn add-to-cart', 'Añadir al carrito');
   boton.type = 'button';
   const volver = crear('a', 'btn btn--ghost', '← Seguir comprando');
-  volver.href = 'index.html#productos';
+  volver.href = 'tienda.html';
   const acciones = crear('div', 'detail__actions');
   acciones.append(boton, volver);
 
@@ -86,7 +86,7 @@ function dibujar(p, todos) {
   const migas = crear('nav', 'breadcrumb');
   migas.setAttribute('aria-label', 'Ruta de navegación');
   const inicio = crear('a', '', 'Inicio'); inicio.href = 'index.html';
-  const cat = crear('a', '', NOMBRES_CATEGORIA[p.categoria]); cat.href = 'index.html#productos';
+  const cat = crear('a', '', NOMBRES_CATEGORIA[p.categoria]); cat.href = 'tienda.html?categoria=' + p.categoria;
   migas.append(inicio, ' / ', cat, ' / ', crear('span', '', p.nombre));
 
   const rejilla = crear('div', 'detail');

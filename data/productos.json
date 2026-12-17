@@ -4,6 +4,7 @@
     "nombre": "Laptop UltraBook 14\"",
     "categoria": "laptops",
     "precio": 749,
+    "anterior": 799,
     "descripcion": "Ligera, rápida y con batería para toda la jornada. Ideal para estudiar, trabajar y moverte sin cargador.",
     "specs": [
       {
@@ -64,7 +65,8 @@
         "nombre": "Peso",
         "valor": "1,9 kg"
       }
-    ]
+    ],
+    "inicio": true
   },
   {
     "id": "pc-oficina",
@@ -133,7 +135,8 @@
         "nombre": "Garantía",
         "valor": "2 años"
       }
-    ]
+    ],
+    "inicio": true
   },
   {
     "id": "workstation-x1",
@@ -201,7 +204,7 @@
     "nombre": "Monitor OLED 27\"",
     "categoria": "monitores",
     "precio": 549,
-    "anterior": 649,
+    "anterior": 599,
     "etiqueta": "-15%",
     "descripcion": "Negros perfectos, colores intensos y respuesta instantánea. Para jugar, crear y disfrutar.",
     "specs": [
@@ -340,6 +343,7 @@
     "nombre": "Intel Core i5-14600K",
     "categoria": "procesadores",
     "precio": 319,
+    "anterior": 359,
     "descripcion": "Equilibrio ideal entre juegos y productividad, con multiplicador desbloqueado.",
     "specs": [
       {
@@ -383,7 +387,8 @@
         "nombre": "TDP",
         "valor": "105 W"
       }
-    ]
+    ],
+    "inicio": true
   },
   {
     "id": "cpu-r9-7950x",
@@ -466,6 +471,7 @@
     "nombre": "Tarjeta gráfica RX 7800 XT 16 GB",
     "categoria": "graficas",
     "precio": 499,
+    "anterior": 549,
     "etiqueta": "Más vendido",
     "descripcion": "Mucha memoria para 1440p en ajustes altos y rendimiento excelente por precio.",
     "specs": [
@@ -485,7 +491,8 @@
         "nombre": "Salidas",
         "valor": "HDMI + 3 DP"
       }
-    ]
+    ],
+    "inicio": true
   },
   {
     "id": "gpu-rtx-4070-super",
@@ -592,6 +599,7 @@
     "nombre": "Kit de memoria RAM 32 GB DDR5",
     "categoria": "memoria",
     "precio": 109,
+    "anterior": 129,
     "etiqueta": "Más vendido",
     "descripcion": "Kit dual-channel perfecto para jugar, editar y tener muchas pestañas abiertas.",
     "specs": [
@@ -668,6 +676,7 @@
     "nombre": "SSD M.2 NVMe 2 TB",
     "categoria": "m2",
     "precio": 149,
+    "anterior": 179,
     "descripcion": "Espacio para toda tu biblioteca de juegos con velocidades de lectura de primer nivel.",
     "specs": [
       {
@@ -744,6 +753,7 @@
     "nombre": "SSD SATA 1 TB",
     "categoria": "ssd",
     "precio": 69,
+    "anterior": 79,
     "descripcion": "Almacenamiento SSD fiable y de gran capacidad para portátiles y PCs.",
     "specs": [
       {

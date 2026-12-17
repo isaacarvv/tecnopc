@@ -1,7 +1,8 @@
-// Página principal: dibuja el producto destacado, la oferta del día y el catálogo.
+// Página de la tienda: catálogo completo con grupos, categorías, buscador y orden.
+// Acepta ?grupo=, ?categoria= y ?q= en la URL (así se enlaza desde otras páginas).
 import './layout.js';
-import { usd, normalizar, crear } from './util.js';
-import { cargarProductos, crearTarjeta, rutaImagen, urlProducto, NOMBRES_CATEGORIA, GRUPOS, grupoDe } from './catalogo.js';
+import { normalizar, crear } from './util.js';
+import { cargarProductos, crearTarjeta, urlProducto, NOMBRES_CATEGORIA, GRUPOS, grupoDe } from './catalogo.js';
 import { revelar } from './reveal.js';
 
 const cuadricula = document.getElementById('product-grid');
@@ -18,49 +19,6 @@ const campoBusqueda = document.getElementById('search');
 const campoOrden = document.getElementById('sort');
 const sinResultados = document.getElementById('no-results');
 const contador = document.getElementById('results');
-
-// ---------- Producto destacado del hero ----------
-function dibujarDestacado() {
-  const p = productos.find(x => x.destacado);
-  const cont = document.getElementById('hero-featured');
-  if (!p || !cont) return;
-  const tarjeta = crearTarjeta(p, { titulo: 'h2', carga: 'eager' });
-  tarjeta.classList.add('product--featured');
-  cont.replaceChildren(tarjeta);
-}
-
-// ---------- Oferta del día ----------
-function dibujarOferta() {
-  const p = productos.find(x => x.oferta);
-  const oferta = document.getElementById('deal');
-  if (!p || !oferta) return;
-  oferta.dataset.id = p.id;
-  document.getElementById('deal-img').src = rutaImagen(p.id);
-  document.getElementById('deal-title').textContent = p.oferta.titulo;
-  document.getElementById('deal-text').textContent = p.oferta.texto;
-  document.getElementById('deal-price').textContent = usd(p.precio);
-  document.getElementById('deal-was').textContent = usd(p.anterior);
-  document.getElementById('deal-off').textContent = '-' + Math.round((1 - p.precio / p.anterior) * 100) + '%';
-  oferta.hidden = false;
-}
-
-// Cuenta regresiva hasta la medianoche (demo: en una tienda real usaría la fecha real de fin)
-function iniciarCuenta() {
-  const h = document.getElementById('cd-h'), m = document.getElementById('cd-m'), s = document.getElementById('cd-s');
-  if (!h) return;
-  const dos = n => String(n).padStart(2, '0');
-  function actualizar() {
-    const ahora = new Date();
-    const fin = new Date(ahora);
-    fin.setHours(24, 0, 0, 0);
-    const seg = Math.floor((fin - ahora) / 1000);
-    h.textContent = dos(Math.floor(seg / 3600));
-    m.textContent = dos(Math.floor((seg % 3600) / 60));
-    s.textContent = dos(seg % 60);
-  }
-  actualizar();
-  setInterval(actualizar, 1000);
-}
 
 // ---------- Catálogo ----------
 // Texto en el que se busca: nombre, categoría, descripción y valores de las specs (sin acentos ni mayúsculas)
@@ -139,19 +97,23 @@ function elegir(nuevoGrupo, nuevaCategoria = 'all') {
   });
   dibujarSubfiltros();
   dibujarCatalogo();
+  actualizarUrl();
+}
+
+function actualizarUrl() {
+  const params = new URLSearchParams();
+  if (categoria !== 'all') params.set('categoria', categoria);
+  else if (grupo !== 'all') params.set('grupo', grupo);
+  if (texto.trim()) params.set('q', texto.trim());
+  history.replaceState(null, '', location.pathname + (params.size ? '?' + params : ''));
 }
 
 botonesGrupo.forEach(b => b.addEventListener('click', () => elegir(b.dataset.group)));
-// Las tarjetas de categoría también activan el filtro
-document.querySelectorAll('[data-filter-link]').forEach(a => a.addEventListener('click', () => {
-  const g = grupoDe(a.dataset.filterLink);
-  if (g) elegir(g.id, a.dataset.filterLink);
-}));
 
 let temporizador;
 campoBusqueda.addEventListener('input', () => {
   clearTimeout(temporizador);
-  temporizador = setTimeout(() => { texto = campoBusqueda.value; dibujarCatalogo(); }, 150);
+  temporizador = setTimeout(() => { texto = campoBusqueda.value; dibujarCatalogo(); actualizarUrl(); }, 150);
 });
 campoOrden.addEventListener('change', () => { orden = campoOrden.value; dibujarCatalogo(); });
 document.getElementById('reset-filters').addEventListener('click', () => {
@@ -172,31 +134,24 @@ function datosEstructurados() {
   document.head.append(script);
 }
 
-iniciarCuenta();
 cargarProductos().then(datos => {
   productos = datos;
-  dibujarDestacado();
-  dibujarOferta();
+  // Estado inicial a partir de la URL
+  const params = new URLSearchParams(location.search);
+  const cat = params.get('categoria'), g = params.get('grupo');
+  if (cat && grupoDe(cat)) { grupo = grupoDe(cat).id; categoria = cat; }
+  else if (g && GRUPOS.some(x => x.id === g)) grupo = g;
+  texto = params.get('q') || '';
+  campoBusqueda.value = texto;
+  botonesGrupo.forEach(b => {
+    const activo = b.dataset.group === grupo;
+    b.classList.toggle('is-active', activo);
+    b.setAttribute('aria-pressed', activo);
+  });
+  dibujarSubfiltros();
   dibujarCatalogo();
   datosEstructurados();
 }).catch(error => {
   console.error(error);
   cuadricula.textContent = 'No pudimos cargar el catálogo. Recarga la página en unos segundos.';
-});
-
-// Formulario de contacto (por ahora solo valida; más adelante se conectará a un servicio de envío)
-const form = document.getElementById('contact-form');
-const mensaje = document.getElementById('form-msg');
-if (form) form.addEventListener('submit', evento => {
-  evento.preventDefault();
-  let valido = true;
-  form.querySelectorAll('input, textarea').forEach(campo => {
-    const vacio = campo.value.trim() === '';
-    const correoMal = campo.type === 'email' && !/^\S+@\S+\.\S+$/.test(campo.value);
-    campo.classList.toggle('invalid', vacio || correoMal);
-    if (vacio || correoMal) valido = false;
-  });
-  mensaje.textContent = valido ? '¡Gracias! Te responderemos pronto.' : 'Revisa los campos marcados en rojo.';
-  mensaje.className = 'form__msg ' + (valido ? 'ok' : 'error');
-  if (valido) form.reset();
 });

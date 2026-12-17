@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contacto y asesoría | TecnoPC</title>
+  <meta name="description" content="Cuéntanos qué buscas y te recomendamos la mejor opción sin compromiso. Contacta con TecnoPC.">
+  <link rel="canonical" href="https://tecnopc.vercel.app/contacto.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0b0f19">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TecnoPC">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Contacto y asesoría | TecnoPC">
+  <meta property="og:description" content="Cuéntanos qué buscas y te recomendamos la mejor opción sin compromiso. Contacta con TecnoPC.">
+  <meta property="og:url" content="https://tecnopc.vercel.app/contacto.html">
+  <meta property="og:image" content="https://tecnopc.vercel.app/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- La tipografía se carga sin bloquear el primer pintado -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap"></noscript>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header class="header">
+    <!-- Barra de ofertas: está dentro del header, así queda fija junto a él -->
+    <div class="promo"><strong>Envío gratis</strong> en compras mayores a $100<span class="promo__extra"> · Garantía de 2 años</span></div>
+    <div class="container header__inner">
+      <a href="index.html" class="logo">Tecno<span>PC</span></a>
+      <nav class="nav" id="menu" aria-label="Principal">
+        <a href="index.html">Inicio</a>
+        <a href="tienda.html">Tienda</a>
+        <a href="ofertas.html">Ofertas</a>
+        <a href="configurador.html">Arma tu PC</a>
+        <a href="nosotros.html">Nosotros</a>
+        <a href="contacto.html" class="btn btn--small" aria-current="page">Contacto</a>
+      </nav>
+      <div class="header__actions">
+        <button class="cart-btn" id="cart-open">
+          <span aria-hidden="true">🛒</span><span class="sr-only">Carrito:</span>
+          <span class="cart-btn__count" id="cart-count">0</span>
+        </button>
+        <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Ruta"><a href="index.html">Inicio</a> / <span>Contacto</span></nav>
+        <span class="eyebrow">Asesoría sin compromiso</span>
+        <h1>¿Necesitas ayuda para elegir?</h1>
+        <p>Cuéntanos qué buscas y te recomendamos la mejor opción para tu presupuesto.</p>
+      </div>
+    </section>
+
+    <section class="section" id="contacto">
+      <div class="container contact">
+        <div>
+          <ul class="contact__list">
+            <li><span>Dirección</span>Av. Principal 123, Tu Ciudad</li>
+            <li><span>Teléfono</span>+00 123 456 789</li>
+            <li><span>Correo</span>ventas@tecnopc.example</li>
+          </ul>
+          <p>¿Ya sabes qué quieres? <a href="configurador.html">Arma tu PC</a> o mira las <a href="ofertas.html">ofertas</a>.</p>
+        </div>
+        <form class="form" id="contact-form" novalidate>
+          <label>Nombre
+            <input type="text" name="nombre" autocomplete="name" required>
+          </label>
+          <label>Correo
+            <input type="email" name="correo" autocomplete="email" required>
+          </label>
+          <label>Mensaje
+            <textarea name="mensaje" rows="4" required></textarea>
+          </label>
+          <button type="submit" class="btn">Enviar mensaje</button>
+          <p class="form__msg" id="form-msg" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer on-dark">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <a href="index.html" class="logo">Tecno<span>PC</span></a>
+          <p class="footer__about">Equipos, componentes y accesorios con garantía y asesoría real.</p>
+        </div>
+        <div>
+          <h3>Tienda</h3>
+          <ul>
+            <li><a href="tienda.html">Todos los productos</a></li>
+            <li><a href="ofertas.html">Ofertas</a></li>
+            <li><a href="configurador.html">Arma tu PC</a></li>
+            <li><a href="carrito.html">Carrito</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Ayuda</h3>
+          <ul>
+            <li><a href="nosotros.html">Por qué elegirnos</a></li>
+            <li><a href="nosotros.html#preguntas">Garantía y envíos</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© <span id="year"></span> TecnoPC. Todos los derechos reservados.</span>
+        <span>Hecho con HTML, CSS y JavaScript</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart" id="cart" aria-label="Carrito de compras">
+    <div class="cart__header">
+      <h2>Tu carrito</h2>
+      <button class="cart__close" id="cart-close" aria-label="Cerrar carrito">✕</button>
+    </div>
+    <ul class="cart__items" id="cart-items"></ul>
+    <p class="cart__empty" id="cart-empty">Tu carrito está vacío.</p>
+    <div class="cart__footer">
+      <div class="cart__total"><span>Total</span><strong id="cart-total">$0</strong></div>
+      <a class="btn" id="cart-checkout" href="carrito.html" hidden>Ver carrito y finalizar</a>
+    </div>
+  </aside>
+
+  <button class="to-top" id="to-top" aria-label="Volver arriba">↑</button>
+
+  <script type="module" src="js/contacto.js"></script>
+</body>
+</html>
