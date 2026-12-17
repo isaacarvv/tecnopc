@@ -55,10 +55,16 @@ Con la clave `sk_live_...` se cobraría de verdad: úsala solo cuando la tienda 
 | `STRIPE_WEBHOOK_SECRET` | Verifica los avisos de Stripe en `/api/stripe-webhook` |
 | `DATABASE_URL` | Base de datos Postgres (Neon). La añade Vercel al conectar Storage |
 | `ADMIN_TOKEN` | Clave del panel `/admin.html` (si no se define, el panel queda desactivado) |
+| `RESEND_API_KEY` | Clave de [Resend](https://resend.com) para enviar correos (si falta, no se envían y la tienda sigue igual) |
+| `CORREO_DE` | Remitente, p. ej. `TecnoPC <pedidos@tudominio.com>` (dominio verificado en Resend) |
+| `CORREO_AVISOS` | (Opcional) tu correo: recibe copia oculta de cada pago confirmado |
 | `PEDIDOS_SECRET` | Firma los enlaces de la pasarela simulada (pon una cadena larga y aleatoria en producción) |
+
+## Correos
+
+`api/_lib/correo.js` envía por la API de Resend: confirmación al cliente cuando se confirma el pago (solo la primera vez) y aviso de "va en camino" cuando pasas el pedido a `enviado` desde el panel. Un fallo del correo nunca rompe un pago. Sin dominio propio verificado en Resend, el remitente `onboarding@resend.dev` solo puede escribir al correo con el que creaste la cuenta de Resend.
 
 ## Pendiente para una tienda real
 
-- Enviar correos de confirmación.
 - Descontar inventario al vender.
 - Revisar legalidad (términos, devoluciones, impuestos).

@@ -2,6 +2,7 @@
 import { consulta } from './db.js';
 import { ErrorHttp } from './http.js';
 import { TRANSICIONES } from '../../js/estados.js';
+import { correoPagoRecibido, correoPedidoEnviado } from './correo.js';
 
 const COLUMNAS = 'numero, estado, proveedor, referencia, nombre, correo, direccion, ciudad, subtotal, envio, total, lineas, creado_en, pagado_en';
 const aFecha = f => (f ? new Date(f).toISOString() : null);
@@ -31,10 +32,13 @@ export async function obtenerPedido(numero) {
   return formato(filas[0]);
 }
 
-// Pasa de pendiente a pagado. Es seguro llamarlo varias veces (Stripe puede avisar dos veces): solo cambia la primera.
+// Pasa de pendiente a pagado. Es seguro llamarlo varias veces (Stripe puede avisar dos veces): solo cambia la primera,
+// y solo esa primera vez se envía el correo de confirmación.
 export async function marcarPagado(numero) {
-  await consulta(`UPDATE pedidos SET estado = 'pagado', pagado_en = now() WHERE numero = $1 AND estado = 'pendiente'`, [numero]);
-  return obtenerPedido(numero);
+  const filas = await consulta(`UPDATE pedidos SET estado = 'pagado', pagado_en = now() WHERE numero = $1 AND estado = 'pendiente' RETURNING numero`, [numero]);
+  const pedido = await obtenerPedido(numero);
+  if (filas.length) await correoPagoRecibido(pedido);
+  return pedido;
 }
 
 export async function listarPedidos(limite = 100) {
@@ -53,5 +57,7 @@ export async function cambiarEstado(numero, nuevo) {
   const filas = await consulta(
     `UPDATE pedidos SET estado = $3 WHERE numero = $1 AND estado = $2 RETURNING numero`, [numero, actual.estado, nuevo]);
   if (!filas.length) throw new ErrorHttp(409, 'El pedido cambió mientras tanto. Recarga la lista.');
-  return obtenerPedido(numero);
+  const pedido = await obtenerPedido(numero);
+  if (nuevo === 'enviado' && actual.estado === 'pagado') await correoPedidoEnviado(pedido); // solo al despachar por primera vez
+  return pedido;
 }
