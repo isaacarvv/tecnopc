@@ -11,7 +11,7 @@ const menu = document.getElementById('menu');
 
 // --- Scroll: un solo manejador, limitado a un cálculo por fotograma y "pasivo" ---
 let esperando = false;
-let ultimoScroll = window.scrollY;
+let ultimoScroll = 0;
 
 function alHacerScroll() {
   esperando = false;

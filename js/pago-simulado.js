@@ -12,6 +12,7 @@ const campo = document.getElementById('card');
 
 async function cargar() {
   try {
+    if (!token) throw new Error('El enlace de pago no es válido o ya caducó. Vuelve al carrito.');
     const p = await llamarApi('/api/pedido?id=' + encodeURIComponent(token || ''));
     document.getElementById('pay-num').textContent = p.numero;
     document.getElementById('pay-list').replaceChildren(...p.lineas.map(l => {

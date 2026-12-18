@@ -10,6 +10,7 @@ const id = new URLSearchParams(location.search).get('id');
 async function mostrar() {
   const cargando = document.getElementById('done-loading');
   try {
+    if (!id) throw new Error('Pedido no encontrado o enlace caducado.'); // sin enlace no hace falta preguntar al servidor
     const p = await llamarApi('/api/pedido?id=' + encodeURIComponent(id || ''));
     const pagado = PAGADOS.includes(p.estado);
     document.getElementById('done-eyebrow').textContent = pagado ? '¡Pago recibido!' : 'Pago pendiente';

@@ -37,7 +37,7 @@ const ORDENES = {
 };
 
 function encabezado(texto, cantidad) {
-  const h = crear('h3', 'grid__group', texto);
+  const h = crear('h2', 'grid__group', texto);
   h.append(crear('span', '', String(cantidad)));
   return h;
 }

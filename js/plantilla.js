@@ -40,7 +40,7 @@ const pie = `
         <p class="footer__about">Equipos, componentes y accesorios con garantía y asesoría real.</p>
       </div>
       <div>
-        <h3>Tienda</h3>
+        <h2>Tienda</h2>
         <ul>
           <li><a href="tienda.html">Todos los productos</a></li>
           <li><a href="ofertas.html">Ofertas</a></li>
@@ -49,7 +49,7 @@ const pie = `
         </ul>
       </div>
       <div>
-        <h3>Ayuda</h3>
+        <h2>Ayuda</h2>
         <ul>
           <li><a href="nosotros.html">Por qué elegirnos</a></li>
           <li><a href="nosotros.html#preguntas">Garantía y envíos</a></li>
