@@ -4,7 +4,8 @@
   "type": "module",
   "description": "Tienda TecnoPC: sitio estático + funciones serverless (carpeta api/) para pedidos y pagos.",
   "scripts": {
-    "dev": "node dev-server.js"
+    "dev": "node dev-server.js",
+    "productos": "node scripts/generar-productos.mjs"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",

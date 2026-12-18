@@ -6,7 +6,9 @@ Tienda de computación: sitio estático (HTML, CSS y JavaScript sin framework) c
 
 | Carpeta / archivo | Qué hace |
 |---|---|
-| `*.html` | Páginas: inicio, tienda, ofertas, nosotros, contacto, producto, carrito, configurador, pago-simulado y gracias |
+| `*.html` | Páginas: inicio, tienda, ofertas, nosotros, contacto, carrito, configurador, pago-simulado, gracias y admin (`producto.html` solo redirige las direcciones antiguas) |
+| `productos/` | Una página HTML por producto, **generada**: no se edita a mano. Tras cambiar `data/productos.json`, ejecuta `npm run productos` (también actualiza el sitemap) |
+| `scripts/` | `generar-productos.mjs`, el generador de las páginas de producto |
 | `data/` | Catálogo (`productos.json`) y componentes del configurador (`componentes.json`): **única fuente de datos**, la usan la web y el servidor |
 | `js/` | Módulos del navegador. `plantilla.js` monta cabecera, pie y carrito en todas las páginas |
 | `api/` | Backend (funciones serverless de Vercel). `api/_lib/` guarda la lógica común: base de datos, pedidos, validación |

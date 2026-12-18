@@ -4,6 +4,14 @@
       "includeFiles": "data/**"
     }
   },
+  "redirects": [
+    {
+      "source": "/producto.html",
+      "has": [{ "type": "query", "key": "id", "value": "(?<id>[a-z0-9-]+)" }],
+      "destination": "/productos/:id.html",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(css|js)/(.*)",

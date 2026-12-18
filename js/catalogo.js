@@ -16,7 +16,7 @@ export const GRUPOS = [
 export const grupoDe = categoria => GRUPOS.find(g => g.categorias.includes(categoria));
 
 export const rutaImagen = id => `img/products/${id}.svg`;
-export const urlProducto = id => `producto.html?id=${encodeURIComponent(id)}`;
+export const urlProducto = id => `productos/${id}.html`;
 
 // Se descarga una sola vez; las demás llamadas reutilizan el resultado
 let promesa;
